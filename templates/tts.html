@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Text-to-Speech - Empathetic Voice Bridge</title>
+  <meta name="description" content="Convert text to emotional speech">
+  <meta name="keywords" content="text-to-speech, TTS, emotional speech">
+
+  <!-- Favicons -->
+  <link href="/static/assets/img/favicon.png" rel="icon">
+  <link href="/static/assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="/static/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/static/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="/static/assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="/static/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="/static/assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="/static/assets/css/main.css" rel="stylesheet">
+
+  <!-- Custom CSS for TTS page -->
+  <style>
+    /* Custom styles for TTS page */
+    .tts-section {
+      padding: 120px 0 60px;
+      min-height: 100vh;
+      background: #f8f9fa;
+    }
+    
+    .tts-container {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+      margin-bottom: 30px;
+    }
+    
+    .tts-heading {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #34aedb;
+    }
+    
+    .input-section {
+      margin-bottom: 20px;
+    }
+    
+    #user-text {
+      width: 100%;
+      min-height: 150px;
+      padding: 15px;
+      border: 2px solid #e9ecef;
+      border-radius: 10px;
+      font-size: 16px;
+      margin-bottom: 15px;
+      resize: vertical;
+    }
+    
+    .primary-btn {
+      background: #3498db;
+      color: white;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      width: 100%;
+    }
+    
+    .primary-btn:hover {
+      background: #2980b9;
+      transform: translateY(-2px);
+    }
+    
+    .secondary-btn {
+      background: #6c757d;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      margin-top: 15px;
+    }
+    
+    .secondary-btn:hover {
+      background: #5a6268;
+    }
+    
+    .speaking-indicator {
+      display: none;
+      text-align: center;
+      margin-top: 15px;
+      color: #3498db;
+      font-weight: bold;
+    }
+    
+    /* Quick Phrases */
+    .quick-phrases {
+      margin-bottom: 25px;
+    }
+    
+    .quick-phrases h3 {
+      margin-bottom: 15px;
+      color: #150101;
+    }
+    
+    .quick-phrases-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+    
+    .quick-phrase-btn {
+      background: #e9ecef;
+      color: #495057;
+      padding: 8px 15px;
+      border-radius: 20px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .quick-phrase-btn:hover {
+      background: #dee2e6;
+      transform: translateY(-2px);
+    }
+    
+    .tts-bg {
+      background: url("/static/assets/img/hero-bg.jpg") no-repeat center center/cover;
+      position: relative;
+      padding: 80px 20px;
+      color: white;
+      border-radius: 12px;
+    }
+
+    .tts-container {
+      background: rgba(0, 0, 0, 0.5);
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    /* Emotion Display */
+    .emotion-status {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      padding: 10px;
+      background: #f8f9fa;
+      border-radius: 10px;
+      font-weight: bold;
+    }
+    
+    .emotion-display {
+      margin-left: 10px;
+      padding: 5px 15px;
+      border-radius: 20px;
+      color: white;
+      font-weight: bold;
+    }
+    
+    .emotion-display.neutral {
+      background-color: #6c757d;
+    }
+    
+    .emotion-display.happy {
+      background-color: #28a745;
+    }
+    
+    .emotion-display.sad {
+      background-color: #007bff;
+    }
+    
+    .emotion-display.angry {
+      background-color: #dc3545;
+    }
+    
+    .emotion-display.surprised {
+      background-color: #ffc107;
+      color: #212529;
+    }
+    
+    .emotion-display.fearful {
+      background-color: #6f42c1;
+    }
+    
+    .tts-bg::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(3px);
+      z-index: 1;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      color: #222;
+    }
+
+    /* Suggestions */
+    .suggestions-section {
+      margin-bottom: 25px;
+      color: #150101;
+    }
+
+    .suggestions-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: #150101;
+    }
+
+    .suggestion-btn {
+      background: white;
+      border: 1px solid #dee2e6;
+      padding: 8px 15px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      color: #150101;
+    }
+
+    .suggestion-btn:hover {
+      background: #f8f9fa;
+      transform: translateY(-2px);
+      color: #150101;
+    }
+
+    /* Webcam Preview */
+    .webcam-preview {
+      margin: 20px 0;
+      text-align: center;
+    }
+    
+    #webcam {
+      max-width: 300px;
+      border: 2px solid #ddd;
+      border-radius: 10px;
+    }
+    
+    .webcam-status {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #666;
+    }
+
+  </style>
+</head>
+
+<body class="index-page">
+
+  <header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="container-fluid position-relative d-flex align-items-center justify-content-between">
+
+      <a href="index.html" class="logo d-flex align-items-center me-auto me-xl-0">
+        <h1 class="sitename">Empathetic Voice Bridge</h1><span>.</span>
+      </a>
+
+      <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- TTS Content Section -->
+    <section id="tts" class="tts-section">
+      <div class="tts-bg">
+        <div class="overlay"></div>
+        <div class="container" data-aos="fade-up">
+          <div class="tts-container">
+            <h2 class="tts-heading">Text-to-Speech Converter</h2>
+            
+            <!-- Webcam Preview -->
+            <div class="webcam-preview">
+              <video id="webcam" autoplay playsinline></video>
+              <div class="webcam-status" id="webcam-status">Webcam: Starting...</div>
+            </div>
+            
+            <!-- Emotion Display
+            <div class="emotion-status" id="emotion-status">
+              <span>Detected Emotion:</span>
+              <span id="current-emotion-display" class="emotion-display neutral">neutral</span>
+            </div> -->
+            
+            <!-- Text Input Box -->
+            <div class="input-section">
+              <textarea id="user-text" placeholder="Type your message here..."></textarea>
+              <button id="speak-btn" class="primary-btn">Convert to Emotional Speech</button>
+              <div id="speaking-indicator" class="speaking-indicator">
+                <i class="bi bi-soundwave"></i> Processing...
+              </div>
+            </div>
+            
+            <!-- Quick Phrases Section -->
+            <div class="quick-phrases">
+              <h3>Quick Phrases</h3>
+              <div id="quickPhrases" class="quick-phrases-container"></div>
+              <button id="btnResetPhrases" class="secondary-btn">Reset to Default Phrases</button>
+            </div>
+
+            <!-- Suggestions Section -->
+            <div class="suggestions-section">
+              <h3>Suggestions</h3>
+              <div id="suggestions" class="suggestions-container"></div>
+            </div>
+            
+            <!-- Back Home Button -->
+            <button id="back-home-btn" class="secondary-btn" onclick="window.location.href='/nonverbal'">
+              ← Back to Home
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="footer" class="footer position-relative light-background">
+    <div class="container copyright text-center mt-4">
+      <p>© <span>Copyright</span> <strong class="sitename">Empathetic Voice Bridge</strong> <span>All Rights Reserved</span></p>
+      <div class="credits">
+        Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="/static/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="/static/assets/vendor/php-email-form/validate.js"></script>
+  <script src="/static/assets/vendor/aos/aos.js"></script>
+  <script src="/static/assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="/static/assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="/static/assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="/static/assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="/static/assets/vendor/swiper/swiper-bundle.min.js"></script>
+
+  <!-- Main JS File -->
+  <script src="/static/assets/js/main.js"></script>
+
+  <!-- TTS JavaScript with Python Backend Integration -->
+  <script>
+    // ========== CONFIGURATION ==========
+    const API_BASE_URL = 'http://localhost:5000/api';
+
+    // ========== STATE VARIABLES ==========
+    let currentEmotion = "neutral";
+    let isCameraActive = false;
+    let webcamStream = null;
+
+    // ========== INITIALIZATION ==========
+    document.addEventListener('DOMContentLoaded', function() {
+      console.log("Initializing TTS with Python Backend...");
+      setupEventListeners();
+      initWebcam();
+      renderQuickPhrases();
+      renderSuggestions();
+      
+      // Test backend connection
+      testBackendConnection();
+    });
+
+    // ========== SETUP EVENT LISTENERS ==========
+    function setupEventListeners() {
+      document.getElementById('speak-btn').addEventListener('click', onSpeakButtonClick);
+      document.getElementById('btnResetPhrases').addEventListener('click', resetPhrases);
+      document.getElementById('user-text').addEventListener('input', renderSuggestions);
+    }
+
+    // ========== WEBCAM INITIALIZATION ==========
+    async function initWebcam() {
+      const video = document.getElementById('webcam');
+      const status = document.getElementById('webcam-status');
+      
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ 
+          video: { 
+            width: { ideal: 640 },
+            height: { ideal: 480 },
+            facingMode: 'user' 
+          } 
+        });
+        
+        video.srcObject = stream;
+        webcamStream = stream;
+        isCameraActive = true;
+        status.textContent = "Webcam: Active";
+        status.style.color = "#28a745";
+        
+      } catch (error) {
+        console.error("Webcam access error:", error);
+        status.textContent = "Webcam: Not available";
+        status.style.color = "#dc3545";
+        isCameraActive = false;
+      }
+    }
+
+    // ========== BACKEND COMMUNICATION ==========
+    async function testBackendConnection() {
+      try {
+        const response = await fetch(`${API_BASE_URL}/health`);
+        const data = await response.json();
+        console.log("Backend connection successful:", data);
+      } catch (error) {
+        console.error("Backend connection failed:", error);
+        alert("Warning: Backend server is not available. Some features may not work.");
+      }
+    }
+
+    async function detectEmotionFromImage(imageBase64) {
+      try {
+        const response = await fetch(`${API_BASE_URL}/emotion/detect`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            image: imageBase64
+          })
+        });
+
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+
+        const result = await response.json();
+        return result;
+      } catch (error) {
+        console.error('Emotion detection failed:', error);
+        return { emotion: 'neutral', confidence: 1.0, face_detected: false };
+      }
+    }
+
+    async function speakWithBackend(text, imageBase64) {
+      try {
+        const response = await fetch(`${API_BASE_URL}/tts/speak`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ 
+            text: text,
+            image: imageBase64
+          })
+        });
+
+        if (!response.ok) {
+          const errorData = await response.json();
+          throw new Error(errorData.error || `HTTP error: ${response.status}`);
+        }
+
+        return await response.json();
+      } catch (error) {
+        console.error('Backend TTS call failed:', error);
+        throw error;
+      }
+    }
+
+    // ========== WEBcam CAPTURE ==========
+    async function captureWebcamFrame() {
+      try {
+        const video = document.getElementById('webcam');
+        if (!video || !video.srcObject) {
+          console.log("Webcam not available");
+          return null;
+        }
+        
+        const canvas = document.createElement('canvas');
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(video, 0, 0);
+        
+        return canvas.toDataURL('image/jpeg', 0.7); // Compress image
+      } catch (error) {
+        console.error("Error capturing webcam frame:", error);
+        return null;
+      }
+    }
+
+    // ========== MAIN TTS FUNCTION ==========
+    async function onSpeakButtonClick() {
+      const text = document.getElementById('user-text').value.trim();
+      if (!text) {
+        alert("Please enter text first!");
+        return;
+      }
+
+      // Show processing indicator
+      const speakBtn = document.getElementById('speak-btn');
+      const indicator = document.getElementById('speaking-indicator');
+      const originalText = speakBtn.textContent;
+      
+      speakBtn.textContent = "Processing...";
+      speakBtn.disabled = true;
+      indicator.style.display = 'block';
+
+      try {
+        // Capture current webcam frame for emotion detection
+        const imageBase64 = await captureWebcamFrame();
+        
+        let emotionResult;
+        if (imageBase64) {
+          // Detect emotion from the captured image
+          emotionResult = await detectEmotionFromImage(imageBase64);
+          currentEmotion = emotionResult.emotion;
+          updateEmotionDisplay(currentEmotion, emotionResult.confidence);
+        }
+
+        // Send to backend for TTS with emotion
+        const ttsResult = await speakWithBackend(text, imageBase64);
+        
+        if (ttsResult.success) {
+          // Play the audio
+          await playBase64Audio(ttsResult.audio_data);
+          addToHistory(text);
+          console.log("TTS successful with emotion:", ttsResult.emotion);
+        } else {
+          throw new Error(ttsResult.error || 'TTS failed');
+        }
+        
+      } catch (error) {
+        console.error("TTS error:", error);
+        // Fallback to browser TTS
+        fallbackTTS(text, currentEmotion);
+      } finally {
+        // Restore button
+        setTimeout(() => {
+          speakBtn.textContent = originalText;
+          speakBtn.disabled = false;
+          indicator.style.display = 'none';
+        }, 1000);
+      }
+    }
+
+    // ========== AUDIO PLAYBACK ==========
+    async function playBase64Audio(base64Data) {
+      return new Promise((resolve, reject) => {
+        const audioBlob = base64ToBlob(base64Data);
+        const audioUrl = URL.createObjectURL(audioBlob);
+        
+        const audio = new Audio(audioUrl);
+        audio.onended = () => {
+          URL.revokeObjectURL(audioUrl);
+          resolve();
+        };
+        audio.onerror = (error) => {
+          URL.revokeObjectURL(audioUrl);
+          reject(error);
+        };
+        audio.play().catch(reject);
+      });
+    }
+
+    function base64ToBlob(base64Data, contentType = 'audio/mpeg') {
+      const byteCharacters = atob(base64Data);
+      const byteArrays = [];
+      
+      for (let offset = 0; offset < byteCharacters.length; offset += 512) {
+        const slice = byteCharacters.slice(offset, offset + 512);
+        const byteNumbers = new Array(slice.length);
+        
+        for (let i = 0; i < slice.length; i++) {
+          byteNumbers[i] = slice.charCodeAt(i);
+        }
+        
+        byteArrays.push(new Uint8Array(byteNumbers));
+      }
+      
+      return new Blob(byteArrays, { type: contentType });
+    }
+
+    // ========== EMOTION DISPLAY ==========
+    function updateEmotionDisplay(emotion, confidence) {
+      const emotionDisplay = document.getElementById('current-emotion-display');
+      const emotionStatus = document.getElementById('emotion-status');
+      
+      if (emotionDisplay) {
+        emotionDisplay.textContent = `${emotion} (${Math.round(confidence * 100)}%)`;
+        emotionDisplay.className = `emotion-display ${emotion}`;
+      }
+    }
+
+    // ========== FALLBACK TTS ==========
+    function fallbackTTS(text, emotion) {
+      if (!('speechSynthesis' in window)) {
+        alert("Text-to-speech is not supported in this browser.");
+        return;
+      }
+      
+      window.speechSynthesis.cancel();
+      
+      const utterance = new SpeechSynthesisUtterance(text);
+      const emotionSettings = {
+        'happy': { rate: 1.2, pitch: 1.1 }, 
+        'sad': { rate: 0.8, pitch: 0.9 },
+        'angry': { rate: 0.9, pitch: 0.8 }, 
+        'surprised': { rate: 1.3, pitch: 1.4 },
+        'fearful': { rate: 1.1, pitch: 1.2 }, 
+        'neutral': { rate: 1.0, pitch: 1.0 }
+      };
+      
+      const settings = emotionSettings[emotion] || emotionSettings.neutral;
+      utterance.rate = settings.rate;
+      utterance.pitch = settings.pitch;
+      
+      window.speechSynthesis.speak(utterance);
+    }
+
+    // ========== SUGGESTIONS ==========
+    function renderSuggestions() {
+      const box = document.getElementById('suggestions');
+      if (!box) return;
+      
+      const txt = document.getElementById('user-text').value.trim();
+      let hist = [];
+      try {
+        hist = JSON.parse(localStorage.getItem('evb_hist') || '[]');
+      } catch (e) {
+        console.error("Error loading history", e);
+      }
+      
+      const common = ['I am okay','I need medicine','I feel pain','I am cold','I am hot','Please repeat','I didn\'t understand'];
+
+      const last = txt.split(/\s+/).pop()?.toLowerCase() || '';
+      const next = { 
+        i: ['am','need','want','feel'], 
+        need: ['help','water','food','rest'], 
+        want: ['to go','water','food'], 
+        please: ['help','wait','call'] 
+      };
+      const nextOps = next[last] || [];
+
+      const pool = [...new Set([...nextOps.map(w => (txt? txt + ' ' : '') + w), ...hist.slice(0,8), ...common])].slice(0,10);
+
+      box.innerHTML = '';
+      pool.forEach(s => {
+        const b = document.createElement('button');
+        b.className = 'suggestion-btn';
+        b.textContent = s;
+        b.onclick = () => { 
+          document.getElementById('user-text').value = s; 
+          onSpeakButtonClick(); 
+          addToHistory(s); 
+        };
+        box.appendChild(b);
+      });
+    }
+
+    // ========== QUICK PHRASES FUNCTIONS ==========
+    const DEFAULT_PHRASES = [
+      'I need help', 'I want water', 'I am hungry', 'Please wait', 'Thank you',
+      'I am tired', 'Yes', 'No', 'I need the restroom', 'Call my guardian'
+    ];
+
+    function getPhrases() { 
+      try {
+        const item = localStorage.getItem('evb_phrases');
+        return item ? JSON.parse(item) : DEFAULT_PHRASES;
+      } catch (e) {
+        return DEFAULT_PHRASES;
+      }
+    }
+
+    function setPhrases(arr) { 
+      try {
+        localStorage.setItem('evb_phrases', JSON.stringify(arr));
+        renderQuickPhrases(); 
+      } catch (e) {
+        console.error("Error saving to localStorage", e);
+      }
+    }
+
+    function renderQuickPhrases() {
+      const box = document.getElementById('quickPhrases');
+      if (!box) return;
+      
+      box.innerHTML = '';
+      getPhrases().forEach((p, idx) => {
+        const chip = document.createElement('button');
+        chip.className = 'quick-phrase-btn';
+        chip.textContent = p;
+        chip.onclick = () => { 
+          document.getElementById('user-text').value = p; 
+          onSpeakButtonClick(); 
+          addToHistory(p); 
+        };
+        box.appendChild(chip);
+      });
+    }
+
+    function resetPhrases() {
+      if (confirm("Reset quick phrases to default?")) {
+        setPhrases(DEFAULT_PHRASES);
+      }
+    }
+
+    function addToHistory(text) {
+      try {
+        const hist = localStorage.getItem('evb_hist');
+        const history = hist ? JSON.parse(hist) : [];
+        // Remove if already exists
+        const filtered = history.filter(item => item !== text);
+        filtered.unshift(text);
+        localStorage.setItem('evb_hist', JSON.stringify(filtered.slice(0, 50)));
+        renderSuggestions();
+      } catch (e) {
+        console.error("Error saving history", e);
+      }
+    }
+
+    // ========== CLEANUP ==========
+    window.addEventListener('beforeunload', function() {
+      if (webcamStream) {
+        webcamStream.getTracks().forEach(track => track.stop());
+      }
+    });
+
+  </script>
+</body>
+</html>

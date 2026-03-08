@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Text-to-Speech - Empathetic Voice Bridge</title>
+  <meta name="description" content="Convert text to emotional speech">
+  <meta name="keywords" content="text-to-speech, TTS, emotional speech">
+
+  <!-- Favicons -->
+  <link href="/static/assets/img/favicon.png" rel="icon">
+  <link href="/static/assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="/static/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/static/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="/static/assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="/static/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="/static/assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="/static/assets/css/main.css" rel="stylesheet">
+
+  <!-- Custom CSS for TTS page -->
+    <!-- Custom CSS for TTS page -->
+  <style>
+    /* Custom styles for TTS page */
+    .tts-section {
+      padding: 120px 0 60px;
+      min-height: 100vh;
+      background: #f8f9fa;
+    }
+    
+    .tts-container {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+      margin-bottom: 30px;
+    }
+    
+    .tts-heading {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #34aedb;
+    }
+    
+    .input-section {
+      margin-bottom: 20px;
+    }
+    
+    #user-text {
+      width: 100%;
+      min-height: 150px;
+      padding: 15px;
+      border: 2px solid #e9ecef;
+      border-radius: 10px;
+      font-size: 16px;
+      margin-bottom: 15px;
+      resize: vertical;
+    }
+    
+    .primary-btn {
+      background: #3498db;
+      color: white;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      width: 100%;
+    }
+    
+    .primary-btn:hover {
+      background: #2980b9;
+      transform: translateY(-2px);
+    }
+    
+    .secondary-btn {
+      background: #6c757d;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      margin-top: 15px;
+    }
+    
+    .secondary-btn:hover {
+      background: #5a6268;
+    }
+    
+    .speaking-indicator {
+      display: none;
+      text-align: center;
+      margin-top: 15px;
+      color: #3498db;
+      font-weight: bold;
+    }
+    
+    /* Quick Phrases */
+    .quick-phrases {
+      margin-bottom: 25px;
+    }
+    
+    .quick-phrases h3 {
+      margin-bottom: 15px;
+      color: #333;
+    }
+    
+    .quick-phrases-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+    
+    .quick-phrase-btn {
+      background: #e9ecef;
+      color: #495057;
+      padding: 8px 15px;
+      border-radius: 20px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 14px;
+    }
+    
+    .quick-phrase-btn:hover {
+      background: #3498db;
+      color: white;
+      transform: translateY(-2px);
+    }
+    
+    /* REMOVED the problematic tts-bg styles that were hiding content */
+    .tts-bg {
+      background: url("/static/assets/img/hero-bg.jpg") no-repeat center center/cover;
+      position: relative;
+      padding: 80px 20px;
+      border-radius: 12px;
+    }
+
+    /* Emotion Display - FIXED VISIBILITY */
+    .emotion-status {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 25px 0;
+      padding: 15px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 15px;
+      font-weight: bold;
+      color: white;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      border: 3px solid white;
+    }
+    
+    .emotion-status span:first-child {
+      font-size: 18px;
+      margin-right: 15px;
+    }
+    
+    .emotion-display {
+      padding: 10px 20px;
+      border-radius: 25px;
+      color: white;
+      font-weight: bold;
+      font-size: 16px;
+      text-transform: capitalize;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+      min-width: 120px;
+      text-align: center;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+    }
+    
+    .emotion-display.neutral {
+      background: linear-gradient(135deg, #6c757d, #495057);
+    }
+    
+    .emotion-display.happy {
+      background: linear-gradient(135deg, #28a745, #20c997);
+    }
+    
+    .emotion-display.sad {
+      background: linear-gradient(135deg, #007bff, #0056b3);
+    }
+    
+    .emotion-display.angry {
+      background: linear-gradient(135deg, #dc3545, #c82333);
+    }
+    
+    .emotion-display.surprised {
+      background: linear-gradient(135deg, #ffc107, #e0a800);
+      color: #212529;
+    }
+    
+    .emotion-display.fearful {
+      background: linear-gradient(135deg, #6f42c1, #5a2d9c);
+    }
+    
+    .emotion-display.disgust {
+      background: linear-gradient(135deg, #20c997, #17a2b8);
+    }
+
+    /* Remove the problematic overlay */
+    .tts-bg::before {
+      display: none;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Suggestions */
+    .suggestions-section {
+      margin-bottom: 25px;
+    }
+
+    .suggestions-section h3 {
+      color: #333;
+      margin-bottom: 15px;
+    }
+
+    .suggestions-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .suggestion-btn {
+      background: white;
+      border: 2px solid #3498db;
+      padding: 8px 15px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      color: #3498db;
+      font-size: 14px;
+    }
+
+    .suggestion-btn:hover {
+      background: #3498db;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    /* Webcam Preview */
+    .webcam-preview {
+      margin: 20px 0;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    #webcam {
+      max-width: 100%;
+      max-height: 300px;
+      border: 3px solid #3498db;
+      border-radius: 10px;
+      background: #000;
+    }
+    
+    .webcam-status {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #333;
+      font-weight: bold;
+      background: rgba(52, 152, 219, 0.1);
+      padding: 8px 15px;
+      border-radius: 20px;
+      display: inline-block;
+    }
+
+    /* Text area styling */
+    #user-text {
+      background: white;
+      border: 2px solid #e9ecef;
+      color: #333;
+      font-size: 16px;
+    }
+
+    #user-text:focus {
+      border-color: #3498db;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+    }
+
+    /* Quick phrases heading color */
+    .quick-phrases h3 {
+      color: #333;
+    }
+
+    /* Make sure all text is visible */
+    .tts-container {
+      color: #333;
+      background: rgba(255, 255, 255, 0.95);
+    }
+
+    .tts-heading {
+      color: #2c3e50;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+    }
+
+  </style>
+</head>
+
+<body class="index-page">
+
+  <header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="container-fluid position-relative d-flex align-items-center justify-content-between">
+
+      <a href="index.html" class="logo d-flex align-items-center me-auto me-xl-0">
+        <h1 class="sitename">Empathetic Voice Bridge</h1><span>.</span>
+      </a>
+
+      <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+
+    </div>
+  </header>
+
+  <main class="main">
+
+    
+
+    <!-- TTS Content Section -->
+    <section id="tts" class="tts-section">
+      <div class="tts-bg">
+        <div class="overlay"></div>
+        <div class="container" data-aos="fade-up">
+          <div class="tts-container">
+            <h2 class="tts-heading">Text-to-Speech Converter</h2>
+
+            
+            
+            <!-- Webcam Preview -->
+            <div class="webcam-preview">
+              <video id="webcam" autoplay playsinline></video>
+              <div class="webcam-status" id="webcam-status">Webcam: Starting...</div>
+            </div>
+            
+            <!-- Emotion Display -->
+            <div class="emotion-status" id="emotion-status">
+              <span>Detected Emotion:</span>
+              <span id="current-emotion-display" class="emotion-display neutral">neutral</span>
+            </div>
+
+            <!-- Add this right after the emotion display section -->
+<div style="text-align: center; margin: 15px 0;">
+  <button id="test-emotion-btn" class="secondary-btn" style="background: #17a2b8;">
+    Test Emotion Detection
+  </button>
+</div>
+            
+            <!-- Text Input Box -->
+            <div class="input-section">
+              <textarea id="user-text" placeholder="Type your message here..."></textarea>
+              <button id="speak-btn" class="primary-btn">Convert to Emotional Speech</button>
+              <div id="speaking-indicator" class="speaking-indicator">
+                <i class="bi bi-soundwave"></i> Processing...
+              </div>
+            </div>
+            
+            <!-- Quick Phrases Section -->
+            <div class="quick-phrases">
+              <h3>Quick Phrases</h3>
+              <div id="quickPhrases" class="quick-phrases-container"></div>
+              <button id="btnResetPhrases" class="secondary-btn">Reset to Default Phrases</button>
+            </div>
+
+            <!-- Suggestions Section -->
+            <div class="suggestions-section">
+              <h3>Suggestions</h3>
+              <div id="suggestions" class="suggestions-container"></div>
+            </div>
+            
+            <!-- Back Home Button -->
+            <button id="back-home-btn" class="secondary-btn" onclick="window.location.href='/nonverbal'">
+              ← Back to Home
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="footer" class="footer position-relative light-background">
+    <div class="container copyright text-center mt-4">
+      <p>© <span>Copyright</span> <strong class="sitename">Empathetic Voice Bridge</strong> <span>All Rights Reserved</span></p>
+      <div class="credits">
+        Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="/static/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="/static/assets/vendor/php-email-form/validate.js"></script>
+  <script src="/static/assets/vendor/aos/aos.js"></script>
+  <script src="/static/assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="/static/assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="/static/assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="/static/assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="/static/assets/vendor/swiper/swiper-bundle.min.js"></script>
+
+  <!-- Main JS File -->
+  <script src="/static/assets/js/main.js"></script>
+
+  <!-- TTS JavaScript with Python Backend Integration -->
+   <!-- TTS JavaScript with Python Backend Integration -->
+   <!-- TTS JavaScript with Python Backend Integration -->
+    <!-- TTS JavaScript with Auto Emotion Detection -->
+  <script>
+    // ========== CONFIGURATION ==========
+    const API_BASE_URL = 'http://localhost:5000/api';
+
+    // ========== STATE VARIABLES ==========
+    let currentEmotion = "neutral";
+    let currentConfidence = 0.8;
+    let isCameraActive = false;
+    let webcamStream = null;
+    let emotionDetectionInterval = null;
+    let isAutoDetectionEnabled = true;
+
+    // ========== INITIALIZATION ==========
+    document.addEventListener('DOMContentLoaded', function() {
+      console.log("🚀 Initializing Auto Emotion Detection System...");
+      setupEventListeners();
+      initWebcam();
+      renderQuickPhrases();
+      renderSuggestions();
+    });
+
+    // ========== SETUP EVENT LISTENERS ==========
+    function setupEventListeners() {
+      document.getElementById('speak-btn').addEventListener('click', onSpeakButtonClick);
+      document.getElementById('btnResetPhrases').addEventListener('click', resetPhrases);
+      document.getElementById('user-text').addEventListener('input', renderSuggestions);
+      
+      // Add auto-detection toggle
+      const toggleBtn = document.getElementById('auto-detection-toggle');
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', toggleAutoDetection);
+      }
+    }
+
+    // ========== WEBCAM INITIALIZATION ==========
+    async function initWebcam() {
+      const video = document.getElementById('webcam');
+      const status = document.getElementById('webcam-status');
+      
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ 
+          video: { 
+            width: { ideal: 640 },
+            height: { ideal: 480 },
+            facingMode: 'user' 
+          } 
+        });
+        
+        video.srcObject = stream;
+        webcamStream = stream;
+        isCameraActive = true;
+        status.textContent = "📹 Webcam: Active | Auto-detection: ON";
+        status.style.color = "#28a745";
+        
+        // Start auto emotion detection
+        startAutoEmotionDetection();
+        
+      } catch (error) {
+        console.error("Webcam access error:", error);
+        status.textContent = "❌ Webcam: Not available";
+        status.style.color = "#dc3545";
+        isCameraActive = false;
+        showManualEmotionSelector();
+      }
+    }
+
+    // ========== AUTO EMOTION DETECTION ==========
+    function startAutoEmotionDetection() {
+      if (!isCameraActive) {
+        console.log("Webcam not available for auto emotion detection");
+        return;
+      }
+      
+      // Clear any existing interval
+      if (emotionDetectionInterval) {
+        clearInterval(emotionDetectionInterval);
+      }
+      
+      // Detect emotion every 3 seconds
+      emotionDetectionInterval = setInterval(async () => {
+        if (!isAutoDetectionEnabled) return;
+        
+        try {
+          const imageBase64 = await captureWebcamFrame();
+          if (imageBase64) {
+            const emotionResult = await detectEmotionFromImage(imageBase64);
+            
+            if (emotionResult && emotionResult.success) {
+              currentEmotion = emotionResult.emotion;
+              currentConfidence = emotionResult.confidence;
+              updateEmotionDisplay(currentEmotion, currentConfidence);
+              
+              // Update webcam status
+              const status = document.getElementById('webcam-status');
+              const faceInfo = emotionResult.face_detected ? 
+                `Face: ${currentEmotion} (${Math.round(currentConfidence * 100)}%)` : 
+                'No face detected';
+              status.textContent = `📹 Webcam: Active | ${faceInfo}`;
+              status.style.color = emotionResult.face_detected ? "#28a745" : "#ffc107";
+              
+              console.log(`🎭 Auto-detected emotion: ${currentEmotion} (${currentConfidence})`);
+            }
+          }
+        } catch (error) {
+          console.log("Auto emotion detection skipped:", error.message);
+        }
+      }, 3000); // Detect every 3 seconds
+      
+      console.log("✅ Auto emotion detection started");
+    }
+
+
+      // Add this function to your frontend
+async function speakWithDetectedEmotion(text, imageBase64) {
+    try {
+        const response = await fetch('/api/emotion-and-speak', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                text: text,
+                image: imageBase64
+            })
+        });
+
+        const result = await response.json();
+        
+        if (result.success) {
+            // Play the audio
+            playAudio(result.audio_data);
+            
+            // Update UI with emotion info
+            updateEmotionDisplay(result.detected_emotion, result.emotion_confidence);
+            
+            console.log(`🎭 Speaking with ${result.detected_emotion} emotion`);
+            return result;
+        } else {
+            console.error('Error:', result.error);
+            return null;
+        }
+    } catch (error) {
+        console.error('Error speaking with detected emotion:', error);
+        return null;
+    }
+}
+
+function playAudio(audioBase64) {
+    const audio = new Audio(`data:audio/mpeg;base64,${audioBase64}`);
+    audio.play();
+}
+
+function updateEmotionDisplay(emotion, confidence) {
+    const emotionDisplay = document.getElementById('emotion-display');
+    if (emotionDisplay) {
+        emotionDisplay.innerHTML = `
+            <div class="emotion-info">
+                <strong>Your Emotion:</strong> ${emotion} 
+                <span class="confidence">(${(confidence * 100).toFixed(1)}% confidence)</span>
+            </div>
+            <div class="speaking-info">
+                🔊 Speaking with <strong>${emotion}</strong> emotion
+            </div>
+        `;
+    }
+}
+    function toggleAutoDetection() {
+      isAutoDetectionEnabled = !isAutoDetectionEnabled;
+      const toggleBtn = document.getElementById('auto-detection-toggle');
+      const status = document.getElementById('webcam-status');
+      
+      if (isAutoDetectionEnabled) {
+        toggleBtn.textContent = "⏸️ Pause Auto-Detection";
+        toggleBtn.style.background = "#dc3545";
+        status.textContent = status.textContent.replace("OFF", "ON");
+        console.log("▶️ Auto emotion detection enabled");
+      } else {
+        toggleBtn.textContent = "▶️ Resume Auto-Detection";
+        toggleBtn.style.background = "#28a745";
+        status.textContent = status.textContent.replace("ON", "OFF");
+        console.log("⏸️ Auto emotion detection paused");
+      }
+    }
+
+    // ========== EMOTION DETECTION API ==========
+    async function detectEmotionFromImage(imageBase64) {
+      try {
+        const response = await fetch(`${API_BASE_URL}/emotion/detect`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            image: imageBase64
+          })
+        });
+
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+
+        const result = await response.json();
+        return result;
+      } catch (error) {
+        console.error('Emotion detection failed:', error);
+        return { 
+          success: false, 
+          emotion: 'neutral', 
+          confidence: 0.8, 
+          face_detected: false 
+        };
+      }
+    }
+
+    // ========== MAIN TTS FUNCTION WITH AUTO EMOTION ==========
+    async function onSpeakButtonClick() {
+      const text = document.getElementById('user-text').value.trim();
+      if (!text) {
+        alert("❌ Please enter text first!");
+        return;
+      }
+
+      // Show processing indicator
+      const speakBtn = document.getElementById('speak-btn');
+      const indicator = document.getElementById('speaking-indicator');
+      const originalText = speakBtn.textContent;
+      
+      speakBtn.textContent = "⏳ Processing...";
+      speakBtn.disabled = true;
+      indicator.style.display = 'block';
+
+      try {
+        console.log(`🎯 Starting TTS with auto-detected emotion: ${currentEmotion}`);
+        console.log(`📝 Text: "${text}"`);
+        
+        // Capture current frame to ensure fresh emotion detection
+        const imageBase64 = await captureWebcamFrame();
+        if (imageBase64 && isAutoDetectionEnabled) {
+          // Get fresh emotion detection for this specific moment
+          const freshEmotionResult = await detectEmotionFromImage(imageBase64);
+          if (freshEmotionResult.success) {
+            currentEmotion = freshEmotionResult.emotion;
+            currentConfidence = freshEmotionResult.confidence;
+            updateEmotionDisplay(currentEmotion, currentConfidence);
+            console.log(`🎭 Fresh emotion detected: ${currentEmotion}`);
+          }
+        }
+        
+        // Send to backend for TTS with current emotion
+        const ttsResult = await speakWithBackend(text, currentEmotion);
+        
+        if (ttsResult.success) {
+          // Play the audio
+          await playBase64Audio(ttsResult.audio_data);
+          addToHistory(text);
+          
+          // Show success message
+          showTemporaryMessage(`✅ "${text}" spoken with ${currentEmotion} emotion!`, 'success');
+          console.log("🎉 TTS successful with auto-detected emotion!");
+          
+        } else {
+          throw new Error(ttsResult.error || '❌ TTS failed');
+        }
+        
+      } catch (error) {
+        console.error("❌ TTS error:", error);
+        // Fallback to browser TTS
+        showTemporaryMessage('⚠️ Using fallback TTS with ' + currentEmotion + ' emotion', 'warning');
+        fallbackTTS(text, currentEmotion);
+        addToHistory(text);
+      } finally {
+        // Restore button
+        setTimeout(() => {
+          speakBtn.textContent = originalText;
+          speakBtn.disabled = false;
+          indicator.style.display = 'none';
+        }, 1000);
+      }
+    }
+
+    // ========== TTS API CALL ==========
+    async function speakWithBackend(text, emotion) {
+      try {
+        const response = await fetch(`${API_BASE_URL}/tts/speak`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ 
+            text: text,
+            emotion: emotion
+          })
+        });
+
+        if (!response.ok) {
+          const errorData = await response.json();
+          throw new Error(errorData.error || `HTTP error: ${response.status}`);
+        }
+
+        const result = await response.json();
+        return result;
+      } catch (error) {
+        console.error('Backend TTS call failed:', error);
+        throw error;
+      }
+    }
+
+    // ========== WEBCAM CAPTURE ==========
+    async function captureWebcamFrame() {
+      try {
+        const video = document.getElementById('webcam');
+        if (!video || !video.srcObject) {
+          return null;
+        }
+        
+        const canvas = document.createElement('canvas');
+        canvas.width = video.videoWidth || 640;
+        canvas.height = video.videoHeight || 480;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+        
+        return canvas.toDataURL('image/jpeg', 0.8);
+      } catch (error) {
+        console.error("Error capturing webcam frame:", error);
+        return null;
+      }
+    }
+
+    // ========== EMOTION DISPLAY ==========
+    function updateEmotionDisplay(emotion, confidence) {
+      const emotionDisplay = document.getElementById('current-emotion-display');
+      
+      if (emotionDisplay) {
+        const formattedEmotion = emotion.charAt(0).toUpperCase() + emotion.slice(1);
+        emotionDisplay.textContent = `${formattedEmotion} (${Math.round(confidence * 100)}%)`;
+        emotionDisplay.className = 'emotion-display';
+        emotionDisplay.classList.add(emotion.toLowerCase());
+      }
+    }
+
+    // ========== AUDIO PLAYBACK ==========
+    async function playBase64Audio(base64Data) {
+      return new Promise((resolve, reject) => {
+        const audioData = base64Data.startsWith('data:audio/') ? base64Data : `data:audio/mpeg;base64,${base64Data}`;
+        const audio = new Audio(audioData);
+        
+        audio.onended = () => resolve();
+        audio.onerror = (error) => reject(error);
+        audio.play().catch(reject);
+      });
+    }
+
+    // ========== TEMPORARY MESSAGE DISPLAY ==========
+    function showTemporaryMessage(message, type = 'info') {
+      const messageEl = document.createElement('div');
+      messageEl.textContent = message;
+      messageEl.style.cssText = `
+        position: fixed;
+        top: 100px;
+        right: 20px;
+        padding: 15px 20px;
+        border-radius: 8px;
+        color: white;
+        font-weight: bold;
+        z-index: 10000;
+        background: ${type === 'success' ? '#28a745' : type === 'warning' ? '#ffc107' : '#17a2b8'};
+        ${type === 'warning' ? 'color: #000;' : ''}
+      `;
+      
+      document.body.appendChild(messageEl);
+      setTimeout(() => messageEl.remove(), 3000);
+    }
+
+    // ========== FALLBACK TTS ==========
+    function fallbackTTS(text, emotion) {
+      if (!('speechSynthesis' in window)) return;
+      
+      const utterance = new SpeechSynthesisUtterance(text);
+      const emotionSettings = {
+        'happy': { rate: 1.2, pitch: 1.1 }, 
+        'sad': { rate: 0.8, pitch: 0.9 },
+        'angry': { rate: 0.9, pitch: 0.8 }, 
+        'surprised': { rate: 1.3, pitch: 1.4 },
+        'neutral': { rate: 1.0, pitch: 1.0 }
+      };
+      
+      const settings = emotionSettings[emotion] || emotionSettings.neutral;
+      utterance.rate = settings.rate;
+      utterance.pitch = settings.pitch;
+      
+      window.speechSynthesis.speak(utterance);
+    }
+
+    // ========== MANUAL EMOTION SELECTOR (FALLBACK) ==========
+    function showManualEmotionSelector() {
+      const emotionStatus = document.getElementById('emotion-status');
+      if (!emotionStatus) return;
+      
+      const selectorHtml = `
+        <div style="text-align: center; margin: 20px 0; padding: 15px; background: rgba(255,193,7,0.1); border-radius: 10px;">
+          <div style="margin-bottom: 10px; font-weight: bold; color: #856404;">⚠️ Auto-detection failed. Manual Selection:</div>
+          <div style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;">
+            <button class="manual-emotion-btn" data-emotion="happy" style="background: #28a745;">😊 Happy</button>
+            <button class="manual-emotion-btn" data-emotion="sad" style="background: #007bff;">😢 Sad</button>
+            <button class="manual-emotion-btn" data-emotion="angry" style="background: #dc3545;">😠 Angry</button>
+            <button class="manual-emotion-btn" data-emotion="neutral" style="background: #6c757d;">😐 Neutral</button>
+          </div>
+        </div>
+      `;
+      
+      emotionStatus.insertAdjacentHTML('afterend', selectorHtml);
+      
+      document.querySelectorAll('.manual-emotion-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+          const selectedEmotion = this.getAttribute('data-emotion');
+          currentEmotion = selectedEmotion;
+          currentConfidence = 0.95;
+          updateEmotionDisplay(currentEmotion, currentConfidence);
+          showTemporaryMessage(`🎭 Manual emotion: ${selectedEmotion}`, 'success');
+        });
+      });
+    }
+
+    // ========== SUGGESTIONS & QUICK PHRASES ==========
+    function renderSuggestions() {
+      const box = document.getElementById('suggestions');
+      if (!box) return;
+      
+      const txt = document.getElementById('user-text').value.trim();
+      let hist = [];
+      try {
+        hist = JSON.parse(localStorage.getItem('evb_hist') || '[]');
+      } catch (e) {
+        console.error("Error loading history", e);
+      }
+      
+      const common = ['I am okay','I need medicine','I feel pain','I am cold','I am hot','Please repeat','I didn\'t understand'];
+      const last = txt.split(/\s+/).pop()?.toLowerCase() || '';
+      const next = { 
+        i: ['am','need','want','feel'], 
+        need: ['help','water','food','rest'], 
+        want: ['to go','water','food'], 
+        please: ['help','wait','call'] 
+      };
+      const nextOps = next[last] || [];
+      const pool = [...new Set([...nextOps.map(w => (txt? txt + ' ' : '') + w), ...hist.slice(0,8), ...common])].slice(0,10);
+
+      box.innerHTML = '';
+      pool.forEach(s => {
+        const b = document.createElement('button');
+        b.className = 'suggestion-btn';
+        b.textContent = s;
+        b.onclick = () => { 
+          document.getElementById('user-text').value = s; 
+          onSpeakButtonClick(); 
+        };
+        box.appendChild(b);
+      });
+    }
+
+    const DEFAULT_PHRASES = [
+      'I need help', 'I want water', 'I am hungry', 'Please wait', 'Thank you',
+      'I am tired', 'Yes', 'No', 'I need the restroom', 'Call my guardian'
+    ];
+
+    function getPhrases() { 
+      try {
+        return JSON.parse(localStorage.getItem('evb_phrases')) || DEFAULT_PHRASES;
+      } catch (e) {
+        return DEFAULT_PHRASES;
+      }
+    }
+
+    function renderQuickPhrases() {
+      const box = document.getElementById('quickPhrases');
+      if (!box) return;
+      
+      box.innerHTML = '';
+      getPhrases().forEach((p) => {
+        const chip = document.createElement('button');
+        chip.className = 'quick-phrase-btn';
+        chip.textContent = p;
+        chip.onclick = () => { 
+          document.getElementById('user-text').value = p; 
+          onSpeakButtonClick(); 
+        };
+        box.appendChild(chip);
+      });
+    }
+
+    function resetPhrases() {
+      if (confirm("Reset quick phrases to default?")) {
+        localStorage.setItem('evb_phrases', JSON.stringify(DEFAULT_PHRASES));
+        renderQuickPhrases();
+      }
+    }
+
+    function addToHistory(text) {
+      try {
+        const hist = JSON.parse(localStorage.getItem('evb_hist') || '[]');
+        const filtered = hist.filter(item => item !== text);
+        filtered.unshift(text);
+        localStorage.setItem('evb_hist', JSON.stringify(filtered.slice(0, 50)));
+        renderSuggestions();
+      } catch (e) {
+        console.error("Error saving history", e);
+      }
+    }
+
+    // ========== CLEANUP ==========
+    window.addEventListener('beforeunload', function() {
+      if (webcamStream) {
+        webcamStream.getTracks().forEach(track => track.stop());
+      }
+      if (emotionDetectionInterval) {
+        clearInterval(emotionDetectionInterval);
+      }
+    });
+
+  </script>
+</body>
+</html>

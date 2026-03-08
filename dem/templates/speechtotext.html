@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Hearing Assistance - Empathetic Voice Bridge</title>
+  <meta name="description" content="Speech-to-text with background sound detection">
+  <meta name="keywords" content="speech-to-text, hearing assistance, audio processing">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <style>
+    /* General Styles */
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      color: #333;
+      padding-top: 70px;
+      min-height: 100vh;
+    }
+    
+    .container {
+      max-width: 1200px;
+    }
+    
+    /* Header Styles */
+    .navbar {
+      background: linear-gradient(90deg, #3498db 0%, #2c80b9 100%);
+      box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .navbar-brand {
+      font-weight: 700;
+      color: white !important;
+      font-size: 1.5rem;
+    }
+    
+    /* Hearing Section Styles */
+    .hearing-section {
+      padding: 40px 0;
+    }
+    
+    .hearing-container {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      margin-bottom: 30px;
+    }
+    
+    .hearing-heading {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #3498db;
+      font-weight: 700;
+      position: relative;
+      padding-bottom: 15px;
+    }
+    
+    .hearing-heading:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(90deg, #3498db 0%, #2c80b9 100%);
+      border-radius: 2px;
+    }
+    
+    .input-section {
+      margin-bottom: 20px;
+    }
+    
+    #transcript {
+      width: 100%;
+      min-height: 200px;
+      padding: 15px;
+      border: 2px solid #e9ecef;
+      border-radius: 10px;
+      font-size: 16px;
+      margin-bottom: 15px;
+      resize: vertical;
+      background: #f8f9fa;
+      transition: all 0.3s ease;
+    }
+    
+    #transcript:focus {
+      outline: none;
+      border-color: #3498db;
+      box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+    }
+    
+    .primary-btn {
+      background: linear-gradient(90deg, #3498db 0%, #2c80b9 100%);
+      color: white;
+      padding: 14px 25px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      width: 100%;
+      box-shadow: 0 4px 6px rgba(52, 152, 219, 0.2);
+    }
+    
+    .primary-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(52, 152, 219, 0.3);
+    }
+    
+    .secondary-btn {
+      background: #6c757d;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      margin-top: 15px;
+    }
+    
+    .secondary-btn:hover {
+      background: #5a6268;
+    }
+    
+    .listening-indicator {
+      display: none;
+      text-align: center;
+      margin-top: 15px;
+      color: #3498db;
+      font-weight: bold;
+      animation: pulse 1.5s infinite;
+    }
+    
+    @keyframes pulse {
+      0% { opacity: 1; }
+      50% { opacity: 0.6; }
+      100% { opacity: 1; }
+    }
+    
+    /* Status indicators */
+    .status-indicators {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    
+    .status-item {
+      background: #f8f9fa;
+      padding: 12px 15px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      flex: 1;
+      min-width: 200px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    }
+    
+    .status-icon {
+      margin-right: 10px;
+      font-size: 1.2rem;
+      width: 24px;
+      text-align: center;
+    }
+    
+    .status-text {
+      font-weight: bold;
+    }
+    
+    .status-active {
+      color: #28a745;
+    }
+    
+    .status-inactive {
+      color: #6c757d;
+    }
+    
+    .status-warning {
+      color: #ffc107;
+    }
+    
+    .status-error {
+      color: #dc3545;
+    }
+    
+    /* Sound visualization */
+    .sound-visualization {
+      height: 100px;
+      margin: 20px 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 3px;
+      background: #f8f9fa;
+      border-radius: 10px;
+      padding: 10px;
+    }
+    
+    .frequency-bar {
+      width: 8px;
+      background: linear-gradient(to top, #3498db 0%, #2c80b9 100%);
+      border-radius: 3px 3px 0 0;
+      transition: height 0.1s ease;
+    }
+    
+    /* Sound events panel */
+    .sound-events {
+      margin-top: 20px;
+      padding: 15px;
+      background: #f8f9fa;
+      border-radius: 10px;
+      max-height: 200px;
+      overflow-y: auto;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05);
+    }
+    
+    .sound-events h4 {
+      margin-bottom: 15px;
+      color: #3498db;
+      font-weight: 600;
+      border-bottom: 2px solid #dee2e6;
+      padding-bottom: 8px;
+    }
+    
+    .sound-event {
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      background: white;
+      border-left: 4px solid #6c757d;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      animation: fadeIn 0.5s ease;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .sound-event.important {
+      border-left-color: #ffc107;
+      background: #fff3cd;
+    }
+    
+    .sound-event.critical {
+      border-left-color: #dc3545;
+      background: #f8d7da;
+    }
+    
+    .sound-event-time {
+      font-size: 0.75rem;
+      color: #6c757d;
+      margin-top: 4px;
+    }
+    
+    /* Settings panel */
+    .settings-panel {
+      margin-top: 20px;
+      padding: 20px;
+      background: #f8f9fa;
+      border-radius: 10px;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05);
+    }
+    
+    .settings-panel h4 {
+      color: #3498db;
+      font-weight: 600;
+      margin-bottom: 20px;
+      border-bottom: 2px solid #dee2e6;
+      padding-bottom: 8px;
+    }
+    
+    .setting-item {
+      margin-bottom: 15px;
+    }
+    
+    .setting-label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+      color: #495057;
+    }
+    
+    .setting-control {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ced4da;
+      border-radius: 6px;
+      background: white;
+      transition: all 0.3s ease;
+    }
+    
+    .setting-control:focus {
+      outline: none;
+      border-color: #3498db;
+      box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+    }
+    
+    /* Footer */
+    footer {
+      background: linear-gradient(90deg, #343a40 0%, #2a2e32 100%);
+      color: white;
+      padding: 30px 0;
+      margin-top: 40px;
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .status-indicators {
+        flex-direction: column;
+      }
+      
+      .status-item {
+        width: 100%;
+      }
+      
+      .hearing-container {
+        padding: 20px;
+      }
+      
+      .hearing-heading {
+        font-size: 1.5rem;
+      }
+    }
+    
+    /* Custom scrollbar */
+    .sound-events::-webkit-scrollbar {
+      width: 6px;
+    }
+    
+    .sound-events::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 10px;
+    }
+    
+    .sound-events::-webkit-scrollbar-thumb {
+      background: #c5c5c5;
+      border-radius: 10px;
+    }
+    
+    .sound-events::-webkit-scrollbar-thumb:hover {
+      background: #a5a5a5;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">
+        <i class="bi bi-ear me-2"></i>Empathetic Voice Bridge
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <!-- <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link active" href="#">
+              <i class="bi bi-soundwave me-1"></i>Hearing Assistance
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">
+              <i class="bi bi-eye me-1"></i>Visual Assistance
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">
+              <i class="bi bi-gear me-1"></i>Settings
+            </a>
+          </li>
+        </ul> -->
+      <!-- </div> -->
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="container hearing-section">
+    <div class="hearing-container">
+      <h2 class="hearing-heading">Hearing Assistance</h2>
+      
+      <!-- Status Indicators -->
+      <div class="status-indicators">
+        <div class="status-item">
+          <span class="status-icon">🎤</span>
+          <span class="status-text" id="recognition-status">Speech Recognition: <span class="status-inactive">Inactive</span></span>
+        </div>
+        
+        <div class="status-item">
+          <span class="status-icon">🔊</span>
+          <span class="status-text" id="sound-detection-status">Sound Detection: <span class="status-inactive">Inactive</span></span>
+        </div>
+        
+        <div class="status-item">
+          <span class="status-icon">⏱️</span>
+          <span class="status-text" id="processing-status">Processing: <span class="status-inactive">Idle</span></span>
+        </div>
+      </div>
+      
+      <!-- Sound Visualization -->
+      <div class="sound-visualization" id="sound-visualization">
+        <!-- Frequency bars will be generated by JavaScript -->
+      </div>
+      
+      <!-- Text Output Box -->
+      <div class="input-section">
+        <textarea id="transcript" placeholder="Speech transcription will appear here. Sound events will be shown as notifications below..." readonly></textarea>
+        <button id="start-btn" class="primary-btn">
+          <i class="bi bi-mic me-2"></i>Start Listening
+        </button>
+        <button id="stop-btn" class="primary-btn" style="display: none; background: linear-gradient(90deg, #dc3545 0%, #c82333 100%);">
+          <i class="bi bi-mic-mute me-2"></i>Stop Listening
+        </button>
+        <div id="listening-indicator" class="listening-indicator">
+          <i class="bi bi-soundwave"></i> Listening...
+        </div>
+      </div>
+      
+      <!-- Sound Events -->
+      <div class="sound-events" id="sound-events">
+        <h4>Sound Events</h4>
+        <div id="sound-events-container">
+          <p class="text-muted">No sound events detected yet. Start listening to detect sounds.</p>
+        </div>
+      </div>
+      
+      <!-- Settings Panel -->
+      <div class="settings-panel">
+        <h4>Settings</h4>
+        <div class="setting-item">
+          <label class="setting-label" for="language-select">Language</label>
+          <select class="setting-control" id="language-select">
+            <option value="en-US">English (US)</option>
+            <option value="en-GB">English (UK)</option>
+            <option value="ml-IN">Malayalam (മലയാളം)</option>
+            <option value="hi-IN">Hindi (हिन्दी)</option>
+            <option value="ta-IN">Tamil (தமிழ்)</option>
+            <option value="es-ES">Spanish</option>
+            <option value="fr-FR">French</option>
+            <option value="de-DE">German</option>
+          </select>
+        </div>
+        
+        <div class="setting-item">
+          <label class="setting-label" for="sensitivity">Sound Detection Sensitivity</label>
+          <input type="range" class="setting-control" id="sensitivity" min="1" max="10" value="5">
+          <span id="sensitivity-value">Medium</span>
+        </div>
+        
+        <div class="setting-item">
+          <label class="setting-label">
+            <input type="checkbox" id="background-sounds" checked> 
+            Detect background sounds
+          </label>
+        </div>
+        
+        <div class="setting-item">
+          <label class="setting-label">
+            <input type="checkbox" id="identify-speakers" checked> 
+            Identify different speakers
+          </label>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container text-center">
+      <p>© <span>Copyright</span> <strong>Empathetic Voice Bridge</strong> <span>All Rights Reserved</span></p>
+      <div class="credits">
+        Designed with <i class="bi bi-heart-fill text-danger"></i> for accessibility
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap & jQuery -->
+  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Hearing Assistance JavaScript -->
+  <script>
+    // ========== STATE VARIABLES ==========
+    let recognition = null;
+    let isListening = false;
+    let audioContext = null;
+    let analyser = null;
+    let microphone = null;
+    let soundDetectionInterval = null;
+    let soundEvents = [];
+    let currentSpeaker = 1;
+    let lastSpeechTime = 0;
+    let lastSoundEventTime = 0;
+    let frequencyData = null;
+
+    // Sound classification database
+    const SOUND_TYPES = {
+      doorbell: { name: "Doorbell", importance: "high", icon: "🔔" },
+      phone: { name: "Phone Ringing", importance: "high", icon: "📞" },
+      knock: { name: "Knocking", importance: "medium", icon: "👊" },
+      alarm: { name: "Alarm", importance: "critical", icon: "⚠️" },
+      siren: { name: "Siren", importance: "critical", icon: "🚨" },
+      dog: { name: "Dog Barking", importance: "low", icon: "🐕" },
+      vehicle: { name: "Vehicle", importance: "medium", icon: "🚗" },
+      speech: { name: "Speech", importance: "high", icon: "🗣️" },
+      default: { name: "Sound", importance: "low", icon: "🔊" }
+    };
+
+    // ========== INITIALIZATION ==========
+    document.addEventListener('DOMContentLoaded', function() {
+      console.log("Initializing Hearing Assistance Page...");
+      setupEventListeners();
+      initializeSoundVisualization();
+      updateSensitivityValue();
+      
+      // Check if speech recognition is supported
+      if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+        alert("Speech recognition is not supported in this browser. Please use Chrome or Edge.");
+        document.getElementById('start-btn').disabled = true;
+      }
+    });
+
+    // ========== SETUP EVENT LISTENERS ==========
+    function setupEventListeners() {
+      document.getElementById('start-btn').addEventListener('click', startListening);
+      document.getElementById('stop-btn').addEventListener('click', stopListening);
+      document.getElementById('sensitivity').addEventListener('input', updateSensitivityValue);
+    }
+
+    function updateSensitivityValue() {
+      const sensitivity = document.getElementById('sensitivity').value;
+      const sensitivityValue = document.getElementById('sensitivity-value');
+      
+      let level;
+      if (sensitivity <= 3) level = "Low";
+      else if (sensitivity <= 7) level = "Medium";
+      else level = "High";
+      
+      sensitivityValue.textContent = level;
+    }
+
+    // ========== SPEECH RECOGNITION ==========
+    function startListening() {
+      if (isListening) return;
+      
+      console.log("Starting speech recognition...");
+      
+      // Initialize speech recognition
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      recognition = new SpeechRecognition();
+      
+      // Set recognition parameters
+      recognition.continuous = true;
+      recognition.interimResults = true;
+      recognition.lang = document.getElementById('language-select').value;
+      
+      // Event handlers
+      recognition.onstart = function() {
+        console.log("Speech recognition started");
+        isListening = true;
+        updateUIForListeningState(true);
+        startSoundDetection();
+      };
+      
+      recognition.onresult = function(event) {
+        let interimTranscript = '';
+        let finalTranscript = '';
+        
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          if (event.results[i].isFinal) {
+            finalTranscript += event.results[i][0].transcript;
+            
+            // Check if this is likely a new speaker
+            const now = Date.now();
+            if (now - lastSpeechTime > 3000) { // 3 seconds gap suggests new speaker
+              currentSpeaker = currentSpeaker === 1 ? 2 : 1;
+            }
+            lastSpeechTime = now;
+            
+            // Format and append to transcript
+            appendToTranscript(finalTranscript, currentSpeaker);
+          } else {
+            interimTranscript += event.results[i][0].transcript;
+          }
+        }
+      };
+      
+      recognition.onerror = function(event) {
+        console.error("Speech recognition error", event.error);
+        updateStatus('recognition-status', 'error', `Error: ${event.error}`);
+        
+        if (event.error === 'not-allowed') {
+          alert("Microphone access is not allowed. Please enable microphone permissions in your browser settings.");
+        }
+      };
+      
+      recognition.onend = function() {
+        console.log("Speech recognition ended");
+        if (isListening) {
+          // If we're still supposed to be listening, restart
+          try {
+            recognition.start();
+          } catch (e) {
+            console.error("Error restarting recognition:", e);
+            stopListening();
+          }
+        }
+      };
+      
+      // Request microphone permission and start
+      navigator.mediaDevices.getUserMedia({ audio: true })
+        .then(function(stream) {
+          recognition.start();
+        })
+        .catch(function(err) {
+          console.error("Error accessing microphone:", err);
+          alert("Could not access microphone. Please check your microphone permissions.");
+        });
+    }
+
+    function stopListening() {
+      if (!isListening) return;
+      
+      console.log("Stopping speech recognition...");
+      isListening = false;
+      
+      if (recognition) {
+        recognition.stop();
+      }
+      
+      stopSoundDetection();
+      updateUIForListeningState(false);
+    }
+
+    // ========== SOUND DETECTION AND VISUALIZATION ==========
+    function initializeSoundVisualization() {
+      const visualization = document.getElementById('sound-visualization');
+      visualization.innerHTML = '';
+      
+      // Create frequency bars for visualization
+      for (let i = 0; i < 32; i++) {
+        const bar = document.createElement('div');
+        bar.className = 'frequency-bar';
+        bar.style.height = '5px'; // Start with minimal height
+        visualization.appendChild(bar);
+      }
+    }
+
+    function startSoundDetection() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        console.warn("Audio context not supported");
+        return;
+      }
+      
+      // Initialize audio context if not already done
+      if (!audioContext) {
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        analyser = audioContext.createAnalyser();
+        analyser.fftSize = 256;
+        
+        // Create a data array for analysis
+        frequencyData = new Uint8Array(analyser.frequencyBinCount);
+      }
+      
+      // Get microphone access
+      navigator.mediaDevices.getUserMedia({ audio: true })
+        .then(function(stream) {
+          microphone = audioContext.createMediaStreamSource(stream);
+          microphone.connect(analyser);
+          
+          // Start processing audio data
+          soundDetectionInterval = setInterval(processAudioData, 100);
+          updateStatus('sound-detection-status', 'active', 'Active');
+        })
+        .catch(function(err) {
+          console.error("Error accessing microphone for sound detection:", err);
+          updateStatus('sound-detection-status', 'error', 'Error: Microphone access denied');
+        });
+    }
+
+    function processAudioData() {
+      if (!analyser) return;
+      
+      // Get frequency data
+      const dataArray = new Uint8Array(analyser.frequencyBinCount);
+      analyser.getByteFrequencyData(dataArray);
+      
+      // Calculate average volume
+      let sum = 0;
+      for (let i = 0; i < dataArray.length; i++) {
+        sum += dataArray[i];
+      }
+      const average = sum / dataArray.length;
+      
+      // Update visualization
+      updateSoundVisualization(dataArray);
+      
+      // Only detect sounds if background sound detection is enabled
+      if (!document.getElementById('background-sounds').checked) return;
+      
+      // Detect significant sounds based on sensitivity
+      const sensitivity = document.getElementById('sensitivity').value;
+      const threshold = 30 + (sensitivity * 5); // Adjust threshold based on sensitivity
+      
+      // Only trigger event if volume exceeds threshold
+      if (average > threshold) {
+        // Check if we've recently detected a sound to avoid duplicates
+        const now = Date.now();
+        if (now - lastSoundEventTime > 2000) { // 2 second cooldown
+          detectSoundEvent(average, dataArray);
+          lastSoundEventTime = now;
+        }
+      }
+    }
+
+    function updateSoundVisualization(dataArray) {
+      const bars = document.querySelectorAll('.frequency-bar');
+      const barCount = bars.length;
+      
+      for (let i = 0; i < barCount; i++) {
+        // Map frequency bands to bars
+        const value = dataArray[Math.floor(i * dataArray.length / barCount)];
+        const height = Math.max(2, value / 2); // Ensure minimal height for visibility
+        bars[i].style.height = height + 'px';
+      }
+    }
+
+    function detectSoundEvent(volume, frequencyData) {
+      // Analyze frequency bands to guess sound type
+      let soundType = analyzeSoundPattern(frequencyData);
+      const soundInfo = SOUND_TYPES[soundType] || SOUND_TYPES.default;
+      
+      const event = {
+        type: soundType,
+        name: soundInfo.name,
+        importance: soundInfo.importance,
+        icon: soundInfo.icon,
+        volume: volume,
+        timestamp: new Date()
+      };
+      
+      soundEvents.unshift(event);
+      addSoundEventToUI(event);
+      
+      // Keep only the last 10 events
+      if (soundEvents.length > 10) {
+        soundEvents.pop();
+      }
+      
+      // IMPORTANT: We no longer add sound events to the transcript
+      // Sound events are only displayed as notifications in the sound events panel
+    }
+
+    function analyzeSoundPattern(frequencyData) {
+      // This is a simplified sound analysis function
+      // Calculate energy in different frequency bands
+      const lowFreqEnergy = calculateBandEnergy(frequencyData, 0, 10);
+      const midFreqEnergy = calculateBandEnergy(frequencyData, 10, 50);
+      const highFreqEnergy = calculateBandEnergy(frequencyData, 50, 100);
+      
+      // Simple heuristic-based sound classification
+      if (highFreqEnergy > midFreqEnergy * 2 && highFreqEnergy > lowFreqEnergy * 3) {
+        return 'doorbell'; // High-pitched sounds
+      } else if (midFreqEnergy > lowFreqEnergy * 2 && midFreqEnergy > highFreqEnergy * 2) {
+        return 'speech'; // Middle frequency dominant (typical for speech)
+      } else if (lowFreqEnergy > midFreqEnergy * 1.5 && lowFreqEnergy > highFreqEnergy * 2) {
+        return 'vehicle'; // Low frequency dominant
+      } else if (midFreqEnergy > 150 && highFreqEnergy > 120) {
+        return 'alarm'; // Broad spectrum, high energy
+      }
+      
+      // Default to a generic sound type
+      const soundTypes = Object.keys(SOUND_TYPES);
+      return soundTypes[Math.floor(Math.random() * (soundTypes.length - 1))];
+    }
+
+    function calculateBandEnergy(frequencyData, startBin, endBin) {
+      let sum = 0;
+      const count = endBin - startBin;
+      
+      for (let i = startBin; i < endBin && i < frequencyData.length; i++) {
+        sum += frequencyData[i];
+      }
+      
+      return count > 0 ? sum / count : 0;
+    }
+
+    function addSoundEventToUI(event) {
+      const container = document.getElementById('sound-events-container');
+      
+      // Clear the placeholder if it exists
+      if (container.querySelector('p')) {
+        container.innerHTML = '';
+      }
+      
+      const eventElement = document.createElement('div');
+      eventElement.className = `sound-event ${event.importance}`;
+      
+      const timeString = event.timestamp.toLocaleTimeString();
+      eventElement.innerHTML = `
+        <div>${event.icon} <strong>${event.name}</strong> <span class="sound-event-time">${timeString}</span></div>
+        <div>Volume: ${Math.round(event.volume)}</div>
+      `;
+      
+      container.insertBefore(eventElement, container.firstChild);
+      
+      // Add animation for important events
+      if (event.importance === 'critical') {
+        eventElement.style.animation = 'pulse 0.5s ease 3';
+      }
+    }
+
+    function stopSoundDetection() {
+      if (soundDetectionInterval) {
+        clearInterval(soundDetectionInterval);
+        soundDetectionInterval = null;
+      }
+      
+      if (microphone) {
+        microphone.disconnect();
+        microphone = null;
+      }
+      
+      updateStatus('sound-detection-status', 'inactive', 'Inactive');
+      
+      // Reset visualization
+      const bars = document.querySelectorAll('.frequency-bar');
+      bars.forEach(bar => {
+        bar.style.height = '5px';
+      });
+    }
+
+    // ========== UI UPDATE FUNCTIONS ==========
+    function updateUIForListeningState(listening) {
+      const startBtn = document.getElementById('start-btn');
+      const stopBtn = document.getElementById('stop-btn');
+      const indicator = document.getElementById('listening-indicator');
+      
+      if (listening) {
+        startBtn.style.display = 'none';
+        stopBtn.style.display = 'block';
+        indicator.style.display = 'block';
+        updateStatus('recognition-status', 'active', 'Active');
+        updateStatus('processing-status', 'active', 'Processing');
+      } else {
+        startBtn.style.display = 'block';
+        stopBtn.style.display = 'none';
+        indicator.style.display = 'none';
+        updateStatus('recognition-status', 'inactive', 'Inactive');
+        updateStatus('processing-status', 'inactive', 'Idle');
+      }
+    }
+
+    function updateStatus(elementId, status, text) {
+      const element = document.getElementById(elementId);
+      if (!element) return;
+      
+      const statusElement = element.querySelector('span');
+      if (statusElement) {
+        statusElement.textContent = text;
+        statusElement.className = '';
+        
+        switch(status) {
+          case 'active':
+            statusElement.classList.add('status-active');
+            break;
+          case 'inactive':
+            statusElement.classList.add('status-inactive');
+            break;
+          case 'warning':
+            statusElement.classList.add('status-warning');
+            break;
+          case 'error':
+            statusElement.classList.add('status-error');
+            break;
+        }
+      }
+    }
+
+    function appendToTranscript(text, speakerId) {
+      const transcriptElement = document.getElementById('transcript');
+      const now = new Date();
+      const timeString = now.toLocaleTimeString();
+      
+      // Add timestamp if transcript is not empty
+      if (transcriptElement.value !== '') {
+        transcriptElement.value += '\n';
+      }
+      
+      // Add speaker identification if enabled
+      let speakerText = '';
+      if (document.getElementById('identify-speakers').checked) {
+        speakerText = `Speaker ${speakerId}: `;
+      }
+      
+      transcriptElement.value += `[${timeString}] ${speakerText}${text}\n`;
+      
+      // Auto-scroll to bottom
+      transcriptElement.scrollTop = transcriptElement.scrollHeight;
+    }
+
+    // Cleanup when leaving the page
+    window.addEventListener('beforeunload', function() {
+      stopListening();
+      
+      if (audioContext) {
+        audioContext.close();
+      }
+    });
+  </script>
+</body>
+</html>

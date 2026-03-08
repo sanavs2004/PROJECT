@@ -1,0 +1,129 @@
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+h1 {
+    color: #1565c0;
+    margin-bottom: 30px;
+}
+
+.stt-section {
+    margin: 30px 0;
+    padding: 20px;
+    background: #f5f5f5;
+    border-radius: 10px;
+}
+
+button {
+    padding: 15px 25px;
+    margin: 10px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+#start-listen-btn {
+    background: #4caf50;
+    color: white;
+}
+
+#start-listen-btn:hover {
+    background: #388e3c;
+}
+
+#stop-listen-btn {
+    background: #f44336;
+    color: white;
+}
+
+#stop-listen-btn:hover {
+    background: #d32f2c;
+}
+
+.emergency {
+    background: #ff5252;
+    color: white;
+    padding: 15px 30px;
+    font-size: 18px;
+}
+
+.emergency:hover {
+    background: #ff1744;
+}
+
+#transcript-display {
+    margin: 20px 0;
+    padding: 20px;
+    background: white;
+    border: 2px solid #2196f3;
+    border-radius: 10px;
+    min-height: 100px;
+    font-size: 18px;
+    text-align: left;
+}
+
+.back-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: #78909c;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.back-btn:hover {
+    background: #546e7a;
+}
+.sound-alert {
+    animation: pulse 2s infinite, slideIn 0.3s ease-out;
+    border: 2px solid #ffc107 !important;
+    box-shadow: 0 4px 12px rgba(255, 193, 7, 0.3);
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 4px 12px rgba(255, 193, 7, 0.3); }
+    50% { transform: scale(1.02); box-shadow: 0 6px 16px rgba(255, 193, 7, 0.4); }
+}
+
+@keyframes slideIn {
+    from { 
+        transform: translateX(100px);
+        opacity: 0;
+    }
+    to { 
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.alert-dismissible .btn-close {
+    padding: 0.75rem;
+}
+
+/* Notification stack layout */
+.alert:not(:first-child) {
+    margin-top: 70px; /* Space for multiple notifications */
+}
+
+/* Demo button styles */
+.btn-group-vertical .btn {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+}

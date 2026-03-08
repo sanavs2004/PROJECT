@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Emergency Alert - Empathetic Voice Bridge</title>
+  <meta name="description" content="Emergency alert system for nonverbal communication">
+  <meta name="keywords" content="emergency, alert, nonverbal communication">
+
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    html, body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        font-family: 'Poppins', sans-serif;
+        color: #333;
+    }
+    
+    body {
+        background: url('https://images.unsplash.com/photo-1542435503-956c469947f6?q=80&w=1770&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D') no-repeat center center fixed;
+        background-size: cover;
+    }
+
+    .tts-section {
+        position: relative;
+        padding: 60px 0;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .tts-section::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(5px);
+      z-index: 1;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+    }
+
+    .emergency-setup {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 40px;
+      border-radius: 15px;
+      margin: 50px auto;
+      border-left: 5px solid #ffc107;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      max-width: 600px;
+      text-align: center;
+    }
+
+    .emergency-setup h2 {
+      color: #d9534f;
+      margin-bottom: 25px;
+      font-weight: 700;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #eeefef;
+      box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+    }
+
+    .primary-btn, .secondary-btn, .danger-btn {
+      display: inline-block;
+      padding: 12px 25px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 50px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      margin-top: 15px;
+      border: none;
+      color: #fff;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .primary-btn {
+      background-color: #28a745;
+    }
+    .primary-btn:hover {
+      background-color: #218838;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .secondary-btn {
+      background-color: #6c757d;
+    }
+    .secondary-btn:hover {
+      background-color: #5a6268;
+      transform: translateY(-2px);
+    }
+
+    .danger-btn {
+      background-color: #dc3545;
+      font-size: 18px;
+      padding: 15px 30px;
+      margin-top: 30px;
+      animation: pulse 2s infinite;
+    }
+    .danger-btn:hover {
+      background-color: #c82333;
+      animation: none;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    .guardian-info {
+      margin-top: 25px;
+      padding: 15px;
+      background: #e8f5e8;
+      border-radius: 8px;
+      border: 1px dashed #4caf50;
+    }
+
+    .guardian-info h4 {
+      color: #1e7e34;
+      margin: 0 0 10px 0;
+    }
+    
+    .status-message {
+      padding: 10px;
+      margin: 15px 0;
+      border-radius: 5px;
+      text-align: center;
+    }
+    
+    .status-success {
+      background-color: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    
+    .status-error {
+      background-color: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+    
+    .header {
+      background: rgba(0, 0, 0, 0.7);
+      padding: 15px 0;
+    }
+    
+    .sitename {
+      color: rgb(237, 230, 230);
+      margin: 0;
+    }
+    
+    .copyright {
+      color: white;
+      background: rgba(0, 0, 0, 0.7);
+      padding: 20px;
+      border-radius: 10px;
+      margin-top: 30px;
+    }
+    
+    .template-info {
+      background: #e9ecef;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 20px;
+      text-align: left;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header d-flex align-items-center fixed-top">
+    <div class="container-fluid position-relative d-flex align-items-center justify-content-between">
+      <a href="index.html" class="logo d-flex align-items-center me-auto me-xl-0">
+        <h1 class="sitename">Empathetic Voice Bridge</h1>
+      </a>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="tts-section">
+      <div class="container">
+        <div class="emergency-setup">
+          <h2>🆘 Emergency Email Setup</h2>
+          <div id="statusMessage" class="status-message" style="display: none;"></div>
+          <div class="form-group">
+            <label for="user-name">Your Name</label>
+            <input type="text" id="user-name" placeholder="Enter your name">
+          </div>
+          <div class="form-group">
+            <label for="guardian-name">Guardian's Name</label>
+            <input type="text" id="guardian-name" placeholder="Enter guardian's name">
+          </div>
+          <div class="form-group">
+            <label for="guardian-email">Guardian's Email</label>
+            <input type="email" id="guardian-email" placeholder="Enter guardian's email address">
+          </div>
+          <div class="form-group">
+            <label for="user-location">Your Location (optional)</label>
+            <input type="text" id="user-location" placeholder="Enter your address">
+          </div>
+          <button onclick="saveGuardianInfo()" class="primary-btn">
+            💾 Save Guardian Info
+          </button>
+          <div id="guardian-info-display" class="guardian-info" style="display: none;">
+            <h4>✅ Saved Guardian</h4>
+            <p id="display-guardian-info"></p>
+          </div>
+        </div>
+        <div class="text-center">
+          <button id="emergencyBtn" class="danger-btn">🚨 SEND EMERGENCY ALERT</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer position-relative">
+    <div class="container copyright text-center mt-4">
+      <p>© <span>Copyright</span> <strong class="sitename">Empathetic Voice Bridge</strong> <span>All Rights Reserved</span></p>
+      <div class="credits">
+        Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3.2.0/dist/email.min.js"></script>
+
+  <script>
+    // ========== EMAILJS CONFIGURATION ==========
+    const EMAILJS_PUBLIC_KEY = 'Ql2ElP3m_ay5UBl1p';
+    const EMAILJS_SERVICE_ID = "service_p3ewsdq";
+    const EMAILJS_TEMPLATE_ID = "template_legcxgi";
+    
+    // Initialize EmailJS
+    emailjs.init(EMAILJS_PUBLIC_KEY);
+    console.log("EmailJS initialized with Public Key:", EMAILJS_PUBLIC_KEY);
+    
+    // Show status message
+    function showStatus(message, isSuccess) {
+        const statusElement = document.getElementById('statusMessage');
+        statusElement.textContent = message;
+        statusElement.className = isSuccess ? 'status-message status-success' : 'status-message status-error';
+        statusElement.style.display = 'block';
+        
+        // Hide after 5 seconds
+        setTimeout(() => {
+            statusElement.style.display = 'none';
+        }, 5000);
+    }
+
+    async function sendEmail(isTest = false) {
+        try {
+            const userName = document.getElementById('user-name').value;
+            const guardianName = document.getElementById('guardian-name').value;
+            const guardianEmail = document.getElementById('guardian-email').value;
+            const userLocation = document.getElementById('user-location').value;
+
+            if (!userName || !guardianName || !guardianEmail) {
+                showStatus("Please set up your information and guardian information first!", false);
+                return;
+            }
+            
+            // Validate email format
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(guardianEmail)) {
+                showStatus("Please enter a valid email address for your guardian", false);
+                return;
+            }
+
+            // Create a more detailed emergency message
+            const currentTime = new Date();
+            const formattedTime = currentTime.toLocaleString();
+            
+            let emergencyMessage = "";
+            if (isTest) {
+                emergencyMessage = "TEST MESSAGE: This is a test message from the Empathetic Voice Bridge App.";
+            } else {
+                // Modified message format as requested
+                emergencyMessage = `${userName} has emergency contact ${guardianName} immediately`;
+                
+                // Add additional details
+                if (userLocation) {
+                    emergencyMessage += `\n\n📍 Location: ${userLocation}`;
+                }
+                emergencyMessage += `\n⏰ Time: ${formattedTime}`;
+                emergencyMessage += `\n\nPlease respond immediately!`;
+            }
+
+            // Match EXACTLY with your EmailJS template parameters
+            // Based on your EmailJS template structure
+            const templateParams = {
+                title: isTest ? "TEST ALERT" : "EMERGENCY ALERT",
+                name: userName, // This will be used in the template as ((name))
+                time: formattedTime, // This will be used in the template as ((time))
+                message: emergencyMessage, // This will be used in the template as ((message))
+                frame: guardianName, // This will be used in the template as ((frame)) - probably a typo for fname
+                email: guardianEmail, // This will be used in the template as (email))
+                to_email: guardianEmail // Additional parameter for recipient
+            };
+
+            console.log("Sending email with params:", templateParams);
+
+            const response = await emailjs.send(
+                EMAILJS_SERVICE_ID,
+                EMAILJS_TEMPLATE_ID,
+                templateParams
+            );
+
+            console.log('Email sent successfully', response);
+            showStatus(isTest 
+                ? 'Test email sent successfully to ' + guardianEmail + '!' 
+                : 'Emergency alert sent successfully to ' + guardianEmail + '!', 
+            true);
+        } catch (error) {
+            console.error('Failed to send email:', error);
+            showStatus('Failed to send email. Error: ' + (error.text || error.message), false);
+        }
+    }
+
+    function testEmail() {
+        const guardianName = document.getElementById('guardian-name').value;
+        const guardianEmail = document.getElementById('guardian-email').value;
+
+        if (!guardianName || !guardianEmail) {
+            showStatus("Please set up guardian information first!", false);
+            return;
+        }
+        
+        if (confirm("Send a test email to " + guardianEmail + "?")) {
+            sendEmail(true);
+        }
+    }
+
+    document.getElementById('emergencyBtn').addEventListener('click', function() {
+        if (confirm("Are you sure you want to send an emergency alert to your guardian?")) {
+            sendEmail(false);
+        }
+    });
+
+    function saveGuardianInfo() {
+        const userName = document.getElementById('user-name').value;
+        const guardianName = document.getElementById('guardian-name').value;
+        const guardianEmail = document.getElementById('guardian-email').value;
+        const userLocation = document.getElementById('user-location').value;
+
+        if (!userName || !guardianName || !guardianEmail) {
+            showStatus("Please fill in your name, guardian's name and email address", false);
+            return;
+        }
+        
+        // Validate email format
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(guardianEmail)) {
+            showStatus("Please enter a valid email address for your guardian", false);
+            return;
+        }
+
+        localStorage.setItem('guardianInfo', JSON.stringify({
+            userName: userName,
+            guardianName: guardianName,
+            guardianEmail: guardianEmail,
+            location: userLocation
+        }));
+
+        const displayElement = document.getElementById('display-guardian-info');
+        const infoDisplay = document.getElementById('guardian-info-display');
+
+        if (displayElement && infoDisplay) {
+            displayElement.textContent = `${guardianName} - ${guardianEmail}${userLocation ? ` - ${userLocation}` : ''}`;
+            infoDisplay.style.display = 'block';
+        }
+
+        showStatus("Guardian information saved successfully!", true);
+    }
+
+    function loadGuardianInfo() {
+        const savedInfo = localStorage.getItem('guardianInfo');
+        if (savedInfo) {
+            const info = JSON.parse(savedInfo);
+            document.getElementById('user-name').value = info.userName || '';
+            document.getElementById('guardian-name').value = info.guardianName || '';
+            document.getElementById('guardian-email').value = info.guardianEmail || '';
+            document.getElementById('user-location').value = info.location || '';
+
+            const displayElement = document.getElementById('display-guardian-info');
+            const infoDisplay = document.getElementById('guardian-info-display');
+
+            if (displayElement && infoDisplay) {
+                displayElement.textContent = `${info.guardianName} - ${info.guardianEmail}${info.location ? ` - ${info.location}` : ''}`;
+                infoDisplay.style.display = 'block';
+            }
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        loadGuardianInfo();
+    });
+  </script>
+</body>
+</html>

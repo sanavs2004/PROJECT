@@ -1,0 +1,502 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #1a2a6c, #2a4b8c, #3a6bcc);
+    color: #333;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.97);
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #eaeaea;
+}
+
+h1 {
+    color: #1a2a6c;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #4a6bcc;
+    font-size: 1.2rem;
+}
+
+.mode-switcher {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.mode-btn {
+    background: #6c757d;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 16px;
+    margin: 0 10px;
+    transition: all 0.3s ease;
+}
+
+.mode-btn.active {
+    background: #1a2a6c;
+    transform: scale(1.05);
+}
+
+/* Text Input and Buttons */
+.input-section {
+    margin-bottom: 25px;
+}
+
+textarea {
+    width: 100%;
+    min-height: 120px;
+    padding: 15px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    font-size: 18px;
+    margin-bottom: 15px;
+    resize: vertical;
+}
+
+.button-group {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+button {
+    padding: 14px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.btn-speak {
+    background: #28a745;
+    color: white;
+    flex: 2;
+}
+
+.btn-emergency {
+    background: #dc3545;
+    color: white;
+    flex: 1;
+}
+
+.btn-clear {
+    background: #6c757d;
+    color: white;
+    flex: 1;
+}
+
+/* Selected Words Section */
+.selected-words-section {
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #f0f8ff;
+    border-radius: 10px;
+    border-left: 4px solid #4a6bcc;
+}
+
+.selected-words-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.selected-word {
+    padding: 8px 15px;
+    background: #4a6bcc;
+    color: white;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+}
+
+.selected-word-remove {
+    margin-left: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Word Bank Section */
+.word-bank-section {
+    margin-bottom: 25px;
+}
+
+.section-title {
+    color: #1a2a6c;
+    margin-bottom: 15px;
+    padding-bottom: 5px;
+    border-bottom: 2px solid #eaeaea;
+}
+
+.category-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.category-tab {
+    padding: 8px 15px;
+    background: #e9ecef;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.category-tab.active {
+    background: #1a2a6c;
+    color: white;
+}
+
+.word-bank {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.word-btn {
+    padding: 10px;
+    background: #e2e6ea;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.word-btn:hover {
+    background: #4a6bcc;
+    color: white;
+}
+
+.word-btn.selected {
+    background: #1a2a6c;
+    color: white;
+}
+
+/* Sentence Suggestions */
+.suggestions-section {
+    margin-bottom: 25px;
+}
+
+.suggestions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 15px;
+}
+
+.suggestion-card {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 10px;
+    border-left: 4px solid #4a6bcc;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.suggestion-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    background: #e9ecef;
+}
+
+/* Next Word Suggestions */
+.next-word-section {
+    margin-bottom: 25px;
+}
+
+/* Speech Therapy Section */
+.therapy-section {
+    margin-bottom: 25px;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    border-left: 4px solid #17a2b8;
+}
+
+.therapy-exercises {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.therapy-card {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.therapy-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.therapy-card h4 {
+    color: #17a2b8;
+    margin-bottom: 10px;
+}
+
+/* Pronunciation Practice Modal */
+.practice-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.practice-content {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    max-width: 500px;
+    width: 90%;
+}
+
+.practice-word {
+    font-size: 2.5rem;
+    margin: 20px 0;
+    color: #1a2a6c;
+}
+
+.score-display {
+    font-size: 1.5rem;
+    margin: 15px 0;
+    font-weight: bold;
+}
+
+.feedback {
+    margin: 15px 0;
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+/* Visual Feedback Elements */
+.visual-feedback {
+    margin: 20px 0;
+    height: 20px;
+    border-radius: 10px;
+    background: #f0f0f0;
+    overflow: hidden;
+}
+
+.feedback-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ff4b4b, #ffb74d, #4caf50);
+    transition: width 0.5s ease;
+}
+
+.feedback-dots {
+    display: flex;
+    justify-content: space-between;
+    margin: 10px 0;
+}
+
+.feedback-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #ddd;
+}
+
+.feedback-dot.active {
+    background: #4caf50;
+}
+
+/* Object Detection Section */
+.object-detection {
+    text-align: center;
+    margin-bottom: 25px;
+    padding: 20px;
+    background: #f0f8ff;
+    border-radius: 10px;
+    border-left: 4px solid #6f42c1;
+}
+
+.object-detection h2 {
+    color: #6f42c1;
+    margin-bottom: 15px;
+}
+
+/* Image Upload Section */
+.image-upload-section {
+    background: #f8f0ff;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border-left: 4px solid #9c42c1;
+}
+
+.image-upload-section h3 {
+    color: #9c42c1;
+    margin-bottom: 15px;
+}
+
+/* Object Detection Modal */
+#object-detection-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.95);
+    z-index: 10000;
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    max-width: 900px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.camera-container {
+    position: relative;
+    width: 100%;
+    margin: 20px 0;
+}
+
+#object-canvas {
+    width: 100%;
+    max-width: 640px;
+    border: 3px solid #007bff;
+    border-radius: 10px;
+    background: #000;
+}
+
+#object-results {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    margin: 15px 0;
+    text-align: left;
+}
+
+#sentence-buttons {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+/* History Section */
+.history-section {
+    margin-bottom: 25px;
+}
+
+.history-list {
+    max-height: 200px;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 15px;
+    background: #f8f9fa;
+}
+
+.history-item {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+}
+
+.history-item:last-child {
+    border-bottom: none;
+}
+
+.history-item:hover {
+    background: #e9ecef;
+}
+
+/* Emotion Indicator */
+.emotion-indicator {
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    background: #28a745;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 12px;
+    z-index: 1000;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .button-group {
+        flex-direction: column;
+    }
+    
+    .suggestions-grid, .therapy-exercises {
+        grid-template-columns: 1fr;
+    }
+    
+    .word-bank {
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    }
+    
+    #sentence-buttons {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (min-width: 992px) {
+    #sentence-buttons {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+}

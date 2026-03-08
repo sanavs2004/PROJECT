@@ -1,0 +1,69 @@
+    <script>
+    async function sendEmail(isTest = false) {
+        try {
+            const guardianName = document.getElementById('guardian-name').value;
+            const guardianEmail = document.getElementById('guardian-email').value;
+            const userLocation = document.getElementById('user-location').value;
+
+            if (!guardianName || !guardianEmail) {
+                showStatus("Please set up guardian information first!", false);
+                return;
+            }
+            
+            // Validate email format
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(guardianEmail)) {
+                showStatus("Please enter a valid email address for your guardian", false);
+                return;
+            }
+
+            // Based on your email template structure
+            const templateParams = {
+                title: isTest ? "TEST ALERT" : "EMERGENCY ALERT",
+                name: guardianName,
+                message: isTest 
+                    ? 'TEST MESSAGE: This is a test message from the Nonverbal Communication App.' 
+                    : `Emergency! I need help immediately! Location: ${userLocation || 'Not specified'}.`,
+                email: guardianEmail,
+                time: new Date().toLocaleString()
+            };
+
+            console.log("Sending email with params:", templateParams);
+
+            const response = await emailjs.send(
+                EMAILJS_SERVICE_ID,
+                EMAILJS_TEMPLATE_ID,
+                templateParams
+            );
+
+            console.log('Email sent successfully', response);
+            showStatus(isTest 
+                ? 'Test email sent successfully to ' + guardianEmail + '!' 
+                : 'Emergency alert sent successfully to ' + guardianEmail + '!', 
+            true);
+        } catch (error) {
+            console.error('Failed to send email:', error);
+            showStatus('Failed to send email. Error: ' + (error.text || error.message), false);
+        }
+    }
+
+    function testEmail() {
+        const guardianName = document.getElementById('guardian-name').value;
+        const guardianEmail = document.getElementById('guardian-email').value;
+
+        if (!guardianName || !guardianEmail) {
+            showStatus("Please set up guardian information first!", false);
+            return;
+        }
+        
+        if (confirm("Send a test email to " + guardianEmail + "?")) {
+            sendEmail(true);
+        }
+    }
+
+    document.getElementById('emergencyBtn').addEventListener('click', function() {
+        if (confirm("Are you sure you want to send an emergency alert to your guardian?")) {
+            sendEmail(false);
+        }
+    });
+</script>

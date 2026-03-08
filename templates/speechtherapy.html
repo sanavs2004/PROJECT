@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speech Therapy - Empathetic Voice Bridge</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #2a4b8c, #3a6bcc);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            padding: 30px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #eaeaea;
+        }
+        
+        h1 {
+            color: #1a2a6c;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #4a6bcc;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .back-button {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 10px 20px;
+            background: #6c757d;
+            color: white;
+            text-decoration: none;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .back-button:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+        
+        /* Therapy Sections */
+        .therapy-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #17a2b8;
+        }
+        
+        .section-title {
+            color: #1a2a6c;
+            margin-bottom: 15px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid #eaeaea;
+        }
+        
+        /* Exercise Cards */
+        .exercises-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .exercise-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .exercise-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        
+        .exercise-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .exercise-title {
+            color: #17a2b8;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .exercise-description {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+        
+        /* Practice Modal */
+        .practice-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .practice-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .practice-word {
+            font-size: 2.5rem;
+            margin: 20px 0;
+            color: #1a2a6c;
+            font-weight: bold;
+        }
+        
+        .score-display {
+            font-size: 1.5rem;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+        
+        .feedback {
+            margin: 15px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            min-height: 60px;
+        }
+        
+        /* Visual Feedback */
+        .visual-feedback {
+            height: 100px;
+            margin: 20px 0;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 5px;
+        }
+        
+        .frequency-bar {
+            width: 10px;
+            background: #4a6bcc;
+            border-radius: 3px 3px 0 0;
+            transition: height 0.1s ease;
+        }
+        
+        .pronunciation-meter {
+            width: 100%;
+            height: 20px;
+            background: #e9ecef;
+            border-radius: 10px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+        
+        .pronunciation-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #dc3545, #ffc107, #28a745);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        /* Buttons */
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .btn-primary {
+            background: #28a745;
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .btn-info {
+            background: #17a2b8;
+            color: white;
+        }
+        
+        /* Progress Tracking */
+        .progress-section {
+            margin-top: 30px;
+            padding: 20px;
+            background: #e8f4f8;
+            border-radius: 10px;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: #e9ecef;
+            border-radius: 10px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #17a2b8, #2a4b8c);
+            width: 0%;
+            transition: width 1s ease;
+        }
+        
+        .progress-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+        
+        /* Exercise Instructions */
+        .instructions {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            text-align: left;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .exercises-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+            
+            .practice-content {
+                padding: 20px;
+            }
+            
+            .practice-word {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Speech Therapy Exercises</h1>
+            <p class="subtitle">Practice these exercises to improve your speech clarity and confidence</p>
+            <a href="partially-verbal.html" class="back-button">← Back to Partially Verbal Mode</a>
+        </header>
+        
+        <!-- Pronunciation Practice Section -->
+        <div class="therapy-section">
+            <h2 class="section-title">🎯 Pronunciation Practice</h2>
+            <p>Practice pronouncing words clearly and accurately. The system will analyze your pronunciation and provide feedback.</p>
+            
+            <div class="exercises-grid">
+                <div class="exercise-card" onclick="startPronunciationPractice('basic')">
+                    <div class="exercise-icon">🔤</div>
+                    <h3 class="exercise-title">Basic Words</h3>
+                    <p class="exercise-description">Practice common everyday words with clear articulation</p>
+                </div>
+                
+                <div class="exercise-card" onclick="startPronunciationPractice('challenging')">
+                    <div class="exercise-icon">💪</div>
+                    <h3 class="exercise-title">Challenging Words</h3>
+                    <p class="exercise-description">Practice more difficult words that require precise articulation</p>
+                </div>
+                
+                <div class="exercise-card" onclick="startPronunciationPractice('minimal')">
+                    <div class="exercise-icon">🔄</div>
+                    <h3 class="exercise-title">Minimal Pairs</h3>
+                    <p class="exercise-description">Practice words that differ by only one sound (ship/sheep, bat/pat)</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Articulation Exercises -->
+        <div class="therapy-section">
+            <h2 class="section-title">🗣️ Articulation Exercises</h2>
+            <p>Exercises to improve the clarity of specific speech sounds and patterns.</p>
+            
+            <div class="exercises-grid">
+                <div class="exercise-card" onclick="startArticulationExercise('vowels')">
+                    <div class="exercise-icon">🎵</div>
+                    <h3 class="exercise-title">Vowel Sounds</h3>
+                    <p class="exercise-description">Practice long and short vowel sounds with visual feedback</p>
+                </div>
+                
+                <div class="exercise-card" onclick="startArticulationExercise('consonants')">
+                    <div class="exercise-icon">🔊</div>
+                    <h3 class="exercise-title">Consonant Sounds</h3>
+                    <p class="exercise-description">Focus on challenging consonant sounds like R, L, S, and TH</p>
+                </div>
+                
+                <div class="exercise-card" onclick="startArticulationExercise('blends')">
+                    <div class="exercise-icon">🎼</div>
+                    <h3 class="exercise-title">Sound Blends</h3>
+                    <p class="exercise-description">Practice consonant blends and clusters (st, pl, cr, etc.)</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Fluency Exercises -->
+        <div class="therapy-section">
+            <h2 class="section-title">📝 Fluency Exercises</h2>
+            <p>Practice speaking smoothly and with proper pacing.</p>
+            
+            <div class="exercises-grid">
+                <div class="exercise-card" onclick="startFluencyExercise('phrases')">
+                    <div class="exercise-icon">💬</div>
+                    <h3 class="exercise-title">Common Phrases</h3>
+                    <p class="exercise-description">Practice everyday phrases with proper rhythm and pacing</p>
+                </div>
+                
+                <div class="exercise-card" onclick="startFluencyExercise('sentences')">
+                    <div class="exercise-icon">📄</div>
+                    <h3 class="exercise-title">Sentence Practice</h3>
+                    <p class="exercise-description">Read complete sentences with appropriate pauses and emphasis</p>
+                </div>
+                
+                <div class="exercise-card" onclick="startFluencyExercise('tongue')">
+                    <div class="exercise-icon">👅</div>
+                    <h3 class="exercise-title">Tongue Twisters</h3>
+                    <p class="exercise-description">Challenge yourself with fun tongue twisters to improve agility</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Breathing Exercises -->
+        <div class="therapy-section">
+            <h2 class="section-title">🌬️ Breathing Exercises</h2>
+            <p>Proper breathing is essential for clear and sustained speech.</p>
+            
+            <div class="exercises-grid">
+                <div class="exercise-card" onclick="startBreathingExercise('diaphragmatic')">
+                    <div class="exercise-icon">🫁</div>
+                    <h3 class="exercise-title">Diaphragmatic Breathing</h3>
+                    <p class="exercise-description">Learn to breathe from your diaphragm for better speech support</p>
+                </div>
+                
+                <div class="exercise-card" onclick="startBreathingExercise('sustained')">
+                    <div class="exercise-icon">⏱️</div>
+                    <h3 class="exercise-title">Sustained Phonation</h3>
+                    <p class="exercise-description">Practice sustaining sounds with proper breath control</p>
+                </div>
+                
+                <div class="exercise-card" onclick="startBreathingExercise('phrasing')">
+                    <div class="exercise-icon">🎶</div>
+                    <h3 class="exercise-title">Breath Phrasing</h3>
+                    <p class="exercise-description">Learn where to take breaths when speaking in longer phrases</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Progress Tracking -->
+        <div class="progress-section">
+            <h2 class="section-title">📊 Your Progress</h2>
+            <p>Track your improvement over time with these statistics:</p>
+            
+            <div class="progress-bar">
+                <div class="progress-fill" id="overall-progress" style="width: 45%;"></div>
+            </div>
+            
+            <div class="progress-stats">
+                <div>
+                    <h3>45%</h3>
+                    <p>Overall Progress</p>
+                </div>
+                <div>
+                    <h3>12</h3>
+                    <p>Exercises Completed</p>
+                </div>
+                <div>
+                    <h3>7</h3>
+                    <p>Days Streak</p>
+                </div>
+                <div>
+                    <h3>84%</h3>
+                    <p>Average Accuracy</p>
+                </div>
+            </div>
+            
+            <div class="button-group">
+                <button class="btn-info" onclick="viewProgressDetails()">View Detailed Progress</button>
+                <button class="btn-secondary" onclick="resetProgress()">Reset Progress</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pronunciation Practice Modal -->
+    <div class="practice-modal" id="practice-modal">
+        <div class="practice-content">
+            <h2 id="practice-title">Pronunciation Practice</h2>
+            
+            <div class="instructions" id="practice-instructions">
+                Click "Speak Now" and pronounce the word shown above clearly.
+            </div>
+            
+            <div class="practice-word" id="practice-word">apple</div>
+            
+            <!-- Visual Feedback -->
+            <div class="visual-feedback" id="visual-feedback">
+                <div class="frequency-bar" style="height: 20px;"></div>
+                <div class="frequency-bar" style="height: 40px;"></div>
+                <div class="frequency-bar" style="height: 60px;"></div>
+                <div class="frequency-bar" style="height: 80px;"></div>
+                <div class="frequency-bar" style="height: 100px;"></div>
+                <div class="frequency-bar" style="height: 80px;"></div>
+                <div class="frequency-bar" style="height: 60px;"></div>
+                <div class="frequency-bar" style="height: 40px;"></div>
+                <div class="frequency-bar" style="height: 20px;"></div>
+            </div>
+            
+            <div class="pronunciation-meter">
+                <div class="pronunciation-fill" id="pronunciation-fill"></div>
+            </div>
+            
+            <div class="score-display" id="score-display">Score: -/10</div>
+            <div class="feedback" id="practice-feedback">
+                Click "Speak Now" and pronounce the word shown above.
+            </div>
+            
+            <div class="button-group">
+                <button class="btn-primary" onclick="startSpeechRecognition()">
+                    <span class="btn-icon">🎤</span> Speak Now
+                </button>
+                <button class="btn-info" onclick="playExample()">
+                    <span class="btn-icon">🔊</span> Play Example
+                </button>
+                <button class="btn-secondary" onclick="nextWord()">
+                    <span class="btn-icon">↪️</span> Next Word
+                </button>
+                <button class="btn-danger" onclick="closePracticeModal()">
+                    <span class="btn-icon">✕</span> Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========== CONFIGURATION ==========
+        const ELEVEN_LABS_API_KEY = 'sk_8961d1650b936cbd8901ca0d134785e67f06016ccd071cf7';
+        
+        // Word banks for different exercise types
+        const WORD_BANKS = {
+            basic: [
+                "apple", "banana", "book", "car", "dog", "house", "water", "food", 
+                "hello", "thank you", "please", "yes", "no", "help", "mother", "father"
+            ],
+            challenging: [
+                "particular", "statistics", "regularly", "anonymity", "specific", 
+                "approximately", "characteristic", "development", "environment", "information",
+                "laboratory", "manufacture", "necessary", "opportunity", "temperature"
+            ],
+            minimal: [
+                "ship|sheep", "beat|bit", "cat|cut", "full|fool", "hat|hut",
+                "leave|live", "pat|bat", "right|light", "sink|think", "van|fan"
+            ],
+            vowels: [
+                "ae|ate", "ee|eat", "ie|ice", "oe|oak", "ue|use",
+                "aa|art", "eh|edge", "ih|it", "ah|up", "uh|book"
+            ],
+            consonants: [
+                "red|led", "sink|think", "very|berry", "zip|sip", "chip|ship",
+                "jam|yam", "kite|night", "van|ban", "wet|vet", "zeal|seal"
+            ],
+            blends: [
+                "street", "splash", "spring", "scratch", "scream",
+                "plant", "blend", "crisp", "frost", "glimpse"
+            ]
+        };
+        
+        const PHRASE_BANKS = {
+            phrases: [
+                "How are you today?",
+                "I need some help please.",
+                "Where is the bathroom?",
+                "Can I have some water?",
+                "What time is it?",
+                "I don't feel well.",
+                "Nice to meet you.",
+                "Could you repeat that?",
+                "I don't understand.",
+                "Thank you for your help."
+            ],
+            sentences: [
+                "The quick brown fox jumps over the lazy dog.",
+                "She sells seashells by the seashore.",
+                "How much wood would a woodchuck chuck if a woodchuck could chuck wood?",
+                "Peter Piper picked a peck of pickled peppers.",
+                "I scream, you scream, we all scream for ice cream.",
+                "Four fine fresh fish for you.",
+                "Red lorry, yellow lorry, red lorry, yellow lorry.",
+                "Six slippery snails slid slowly seaward.",
+                "Which wristwatches are Swiss wristwatches?",
+                "Thirty-three thirsty, thundering thoroughbreds thumped Mr. Thurber on Thursday."
+            ],
+            tongue: [
+                "Unique New York, Unique New York, you know you need unique New York.",
+                "Red leather, yellow leather, red leather, yellow leather.",
+                "I saw a kitten eating chicken in the kitchen.",
+                "If a dog chews shoes, whose shoes does he choose?",
+                "I thought a thought but the thought I thought wasn't the thought I thought I thought.",
+                "Fuzzy Wuzzy was a bear. Fuzzy Wuzzy had no hair. Fuzzy Wuzzy wasn't fuzzy, was he?",
+                "Betty Botter bought some butter but she said the butter's bitter.",
+                "How can a clam cram in a clean cream can?",
+                "I slit the sheet, the sheet I slit, and on the slitted sheet I sit.",
+                "Six sleek swans swam swiftly southwards."
+            ]
+        };
+        
+        // ========== STATE VARIABLES ==========
+        let currentExerciseType = '';
+        let currentWordIndex = 0;
+        let currentWords = [];
+        let speechRecognizer = null;
+        let isRecognizing = false;
+        let visualFeedbackInterval = null;
+        
+        // ========== EXERCISE START FUNCTIONS ==========
+        function startPronunciationPractice(type) {
+            currentExerciseType = type;
+            currentWords = [...WORD_BANKS[type]];
+            shuffleArray(currentWords);
+            currentWordIndex = 0;
+            
+            document.getElementById('practice-title').textContent = 
+                type === 'basic' ? 'Basic Words Practice' : 
+                type === 'challenging' ? 'Challenging Words Practice' : 'Minimal Pairs Practice';
+                
+            document.getElementById('practice-instructions').textContent = 
+                type === 'minimal' ? 
+                'Pronounce both words in the pair clearly. The system will detect which one you said.' :
+                'Click "Speak Now" and pronounce the word shown above clearly.';
+                
+            showPracticeModal();
+            loadNextWord();
+        }
+        
+        function startArticulationExercise(type) {
+            currentExerciseType = type;
+            currentWords = [...WORD_BANKS[type]];
+            shuffleArray(currentWords);
+            currentWordIndex = 0;
+            
+            document.getElementById('practice-title').textContent = 
+                type === 'vowels' ? 'Vowel Sounds Practice' : 
+                type === 'consonants' ? 'Consonant Sounds Practice' : 'Sound Blends Practice';
+                
+            document.getElementById('practice-instructions').textContent = 
+                'Focus on clear articulation of the target sounds.';
+                
+            showPracticeModal();
+            loadNextWord();
+        }
+        
+        function startFluencyExercise(type) {
+            currentExerciseType = type;
+            currentWords = [...PHRASE_BANKS[type]];
+            shuffleArray(currentWords);
+            currentWordIndex = 0;
+            
+            document.getElementById('practice-title').textContent = 
+                type === 'phrases' ? 'Common Phrases Practice' : 
+                type === 'sentences' ? 'Sentence Practice' : 'Tongue Twisters Practice';
+                
+            document.getElementById('practice-instructions').textContent = 
+                'Focus on smooth, fluent speech with appropriate pacing.';
+                
+            showPracticeModal();
+            loadNextWord();
+        }
+        
+        function startBreathingExercise(type) {
+            // For breathing exercises, we'll show instructions rather than word practice
+            let title, instructions;
+            
+            switch(type) {
+                case 'diaphragmatic':
+                    title = 'Diaphragmatic Breathing';
+                    instructions = '1. Sit comfortably with one hand on your chest and one on your stomach. ' +
+                                  '2. Breathe in slowly through your nose, feeling your stomach expand. ' +
+                                  '3. Breathe out slowly through your mouth, feeling your stomach fall. ' +
+                                  '4. Repeat for 5-10 breaths, focusing on deep abdominal breathing.';
+                    break;
+                case 'sustained':
+                    title = 'Sustained Phonation';
+                    instructions = '1. Take a deep diaphragmatic breath. ' +
+                                  '2. Exhale while making a steady "ah" sound. ' +
+                                  '3. Try to sustain the sound for as long as possible with consistent volume. ' +
+                                  '4. Aim for 10-15 seconds of sustained sound.';
+                    break;
+                case 'phrasing':
+                    title = 'Breath Phrasing';
+                    instructions = '1. Read a sentence aloud. ' +
+                                  '2. Identify natural pause points where you would take a breath. ' +
+                                  '3. Practice reading the sentence, taking breaths only at these points. ' +
+                                  '4. Focus on completing thought groups without running out of breath.';
+                    break;
+            }
+            
+            document.getElementById('practice-title').textContent = title;
+            document.getElementById('practice-instructions').textContent = instructions;
+            document.getElementById('practice-word').textContent = '';
+            document.getElementById('visual-feedback').style.display = 'none';
+            document.getElementById('pronunciation-fill').style.display = 'none';
+            document.getElementById('score-display').style.display = 'none';
+            
+            // Modify buttons for breathing exercise
+            const buttonGroup = document.querySelector('.button-group');
+            buttonGroup.innerHTML = `
+                <button class="btn-primary" onclick="playBreathingGuide()">
+                    <span class="btn-icon">🎵</span> Play Guided Exercise
+                </button>
+                <button class="btn-danger" onclick="closePracticeModal()">
+                    <span class="btn-icon">✕</span> Close
+                </button>
+            `;
+            
+            showPracticeModal();
+        }
+        
+        // ========== MODAL FUNCTIONS ==========
+        function showPracticeModal() {
+            document.getElementById('practice-modal').style.display = 'flex';
+            resetPracticeUI();
+        }
+        
+        function closePracticeModal() {
+            document.getElementById('practice-modal').style.display = 'none';
+            
+            // Stop recognition if active
+            if (isRecognizing && speechRecognizer) {
+                speechRecognizer.stop();
+                isRecognizing = false;
+            }
+            
+            // Stop visual feedback
+            if (visualFeedbackInterval) {
+                clearInterval(visualFeedbackInterval);
+                visualFeedbackInterval = null;
+            }
+            
+            // Reset UI elements
+            document.getElementById('visual-feedback').style.display = 'flex';
+            document.getElementById('pronunciation-fill').style.display = 'block';
+            document.getElementById('score-display').style.display = 'block';
+            
+            // Restore default buttons
+            const buttonGroup = document.querySelector('.button-group');
+            buttonGroup.innerHTML = `
+                <button class="btn-primary" onclick="startSpeechRecognition()">
+                    <span class="btn-icon">🎤</span> Speak Now
+                </button>
+                <button class="btn-info" onclick="playExample()">
+                    <span class="btn-icon">🔊</span> Play Example
+                </button>
+                <button class="btn-secondary" onclick="nextWord()">
+                    <span class="btn-icon">↪️</span> Next Word
+                </button>
+                <button class="btn-danger" onclick="closePracticeModal()">
+                    <span class="btn-icon">✕</span> Close
+                </button>
+            `;
+        }
+        
+        function resetPracticeUI() {
+            document.getElementById('score-display').textContent = 'Score: -/10';
+            document.getElementById('practice-feedback').textContent = 
+                'Click "Speak Now" and pronounce the word shown above.';
+            document.getElementById('pronunciation-fill').style.width = '0%';
+            
+            // Reset visual feedback bars
+            const bars = document.querySelectorAll('.frequency-bar');
+            bars.forEach(bar => {
+                bar.style.height = '20px';
+            });
+        }
+        
+        function loadNextWord() {
+            if (currentWordIndex >= currentWords.length) {
+                // Re-shuffle and start over if we've gone through all words
+                shuffleArray(currentWords);
+                currentWordIndex = 0;
+            }
+            
+            const word = currentWords[currentWordIndex];
+            document.getElementById('practice-word').textContent = word;
+            resetPracticeUI();
+        }
+        
+        function nextWord() {
+            currentWordIndex++;
+            loadNextWord();
+        }
+        
+        // ========== SPEECH RECOGNITION ==========
+        function startSpeechRecognition() {
+            if (isRecognizing) return;
+            
+            const wordToPronounce = document.getElementById('practice-word').textContent;
+            const feedbackElement = document.getElementById('practice-feedback');
+            
+            feedbackElement.textContent = "Listening... Please speak now.";
+            
+            // Start visual feedback
+            visualFeedbackInterval = startVisualFeedback();
+            
+            // Initialize speech recognition
+            try {
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                if (!SpeechRecognition) {
+                    feedbackElement.textContent = "Speech recognition is not supported in this browser.";
+                    return;
+                }
+                
+                speechRecognizer = new SpeechRecognition();
+                speechRecognizer.continuous = false;
+                speechRecognizer.interimResults = false;
+                speechRecognizer.lang = 'en-US';
+                
+                speechRecognizer.onstart = function() {
+                    isRecognizing = true;
+                };
+                
+                speechRecognizer.onresult = function(event) {
+                    const transcript = event.results[0][0].transcript.toLowerCase().trim();
+                    const score = calculatePronunciationScore(wordToPronounce, transcript);
+                    
+                    // Display score and feedback
+                    document.getElementById('score-display').textContent = `Score: ${score}/10`;
+                    updatePronunciationScore(score);
+                    
+                    if (score >= 8) {
+                        feedbackElement.innerHTML = `<span style="color: green;">Excellent! You pronounced it perfectly!</span>`;
+                    } else if (score >= 5) {
+                        feedbackElement.innerHTML = `<span style="color: orange;">Good try! You said "${transcript}". Keep practicing!</span>`;
+                    } else {
+                        feedbackElement.innerHTML = `<span style="color: red;">You said "${transcript}". Listen to the example and try again.</span>`;
+                    }
+                    
+                    // Stop visual feedback
+                    if (visualFeedbackInterval) {
+                        clearInterval(visualFeedbackInterval);
+                        visualFeedbackInterval = null;
+                    }
+                    
+                    // Update progress
+                    updateProgress(score);
+                };
+                
+                speechRecognizer.onerror = function(event) {
+                    feedbackElement.textContent = "Error occurred in recognition: " + event.error;
+                    isRecognizing = false;
+                    
+                    if (visualFeedbackInterval) {
+                        clearInterval(visualFeedbackInterval);
+                        visualFeedbackInterval = null;
+                    }
+                };
+                
+                speechRecognizer.onend = function() {
+                    isRecognizing = false;
+                    
+                    if (visualFeedbackInterval) {
+                        clearInterval(visualFeedbackInterval);
+                        visualFeedbackInterval = null;
+                    }
+                };
+                
+                speechRecognizer.start();
+            } catch (error) {
+                feedbackElement.textContent = "Error initializing speech recognition: " + error.message;
+                
+                if (visualFeedbackInterval) {
+                    clearInterval(visualFeedbackInterval);
+                    visualFeedbackInterval = null;
+                }
+            }
+        }
+        
+        function startVisualFeedback() {
+            const bars = document.querySelectorAll('.frequency-bar');
+            let animationInterval = setInterval(() => {
+                bars.forEach(bar => {
+                    const randomHeight = Math.floor(Math.random() * 100) + 1;
+                    bar.style.height = `${randomHeight}px`;
+                });
+            }, 100);
+            
+            return animationInterval;
+        }
+        
+        function updatePronunciationScore(score) {
+            const fillElement = document.getElementById('pronunciation-fill');
+            fillElement.style.width = `${score * 10}%`;
+            
+            if (score >= 8) {
+                fillElement.style.background = 'linear-gradient(90deg, #28a745, #20c997)';
+            } else if (score >= 5) {
+                fillElement.style.background = 'linear-gradient(90deg, #ffc107, #fd7e14)';
+            } else {
+                fillElement.style.background = 'linear-gradient(90deg, #dc3545, #fd7e14)';
+            }
+        }
+        
+        function calculatePronunciationScore(expected, actual) {
+            // Simple pronunciation scoring algorithm
+            let score = 10;
+            
+            // For minimal pairs, check if they said one of the two words
+            if (expected.includes('|')) {
+                const options = expected.split('|');
+                if (options.includes(actual)) {
+                    return 10; // Perfect if they said one of the two words
+                }
+                
+                // Check similarity to each option
+                let bestScore = 0;
+                for (const option of options) {
+                    const optionScore = calculateWordSimilarity(option, actual);
+                    if (optionScore > bestScore) bestScore = optionScore;
+                }
+                return Math.round(bestScore * 10);
+            }
+            
+            // Check if the words are exactly the same
+            if (expected === actual) {
+                return 10;
+            }
+            
+            // Check length difference
+            const lengthDiff = Math.abs(expected.length - actual.length);
+            score -= lengthDiff * 0.5;
+            
+            // Check common mispronunciations
+            const commonErrors = {
+                "th": ["f", "v", "t", "d"],
+                "r": ["w"],
+                "l": ["w", "r"],
+                "v": ["w", "b"],
+                "w": ["v"]
+            };
+            
+            // Check for specific sound errors
+            for (let sound in commonErrors) {
+                if (expected.includes(sound) && !actual.includes(sound)) {
+                    const alternatives = commonErrors[sound];
+                    if (alternatives.some(alt => actual.includes(alt))) {
+                        score -= 1;
+                    }
+                }
+            }
+            
+            // Ensure score is between 0 and 10
+            return Math.max(0, Math.min(10, Math.round(score)));
+        }
+        
+        function calculateWordSimilarity(word1, word2) {
+            // Simple similarity calculation based on shared characters
+            const set1 = new Set(word1);
+            const set2 = new Set(word2);
+            const intersection = new Set([...set1].filter(x => set2.has(x)));
+            const union = new Set([...set1, ...set2]);
+            return intersection.size / union.size;
+        }
+        
+        // ========== EXAMPLE PLAYBACK ==========
+        function playExample() {
+            const word = document.getElementById('practice-word').textContent;
+            speakWithEmotion(word, 'neutral');
+        }
+        
+        function playBreathingGuide() {
+            const instructions = "Breathe in... 2... 3... 4... Hold... 2... Breathe out... 2... 3... 4... 5... 6";
+            speakWithEmotion(instructions, 'neutral');
+        }
+        
+        async function speakWithEmotion(text, emotion) {
+            const EMOTION_TO_VOICE = {
+                'happy': 'pNInz6obpgDQGcFmaJgB', 
+                'sad': 'EXAVITQu4vr4xnSDxMaL',
+                'angry': 'TxGEqnHWrfWFTfGW9XjX', 
+                'surprised': 'MF3mGyEYCl7XYWbV9V6O',
+                'fearful': 'EXAVITQu4vr4xnSDxMaL', 
+                'neutral': 'pNInz6obpgDQGcFmaJgB'
+            };
+
+            const voiceId = EMOTION_TO_VOICE[emotion] || EMOTION_TO_VOICE.neutral;
+
+            try {
+                const response = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voiceId}`, {
+                    method: 'POST',
+                    headers: {
+                        'Accept': 'audio/mpeg', 
+                        'Content-Type': 'application/json',
+                        'xi-api-key': ELEVEN_LABS_API_KEY
+                    },
+                    body: JSON.stringify({ 
+                        text: text, 
+                        model_id: "eleven_monolingual_v1", 
+                        voice_settings: { 
+                            stability: 0.4, 
+                            similarity_boost: 0.7 
+                        } 
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`API error: ${response.status}`);
+                }
+                
+                const audioBlob = await response.blob();
+                const audioUrl = URL.createObjectURL(audioBlob);
+                
+                const audioElement = new Audio(audioUrl);
+                audioElement.play();
+                
+            } catch (error) {
+                console.error("TTS error:", error);
+                fallbackTTS(text, emotion);
+            }
+        }
+        
+        function fallbackTTS(text, emotion) {
+            if (!('speechSynthesis' in window)) {
+                alert("Text-to-speech is not supported in this browser.");
+                return;
+            }
+            
+            window.speechSynthesis.cancel();
+            
+            const utterance = new SpeechSynthesisUtterance(text);
+            
+            // Adjust speech parameters based on emotion
+            const emotionSettings = {
+                'happy': { rate: 1.2, pitch: 1.1, volume: 1.0 }, 
+                'sad': { rate: 0.8, pitch: 0.9, volume: 0.9 },
+                'angry': { rate: 0.9, pitch: 0.8, volume: 1.1 }, 
+                'surprised': { rate: 1.3, pitch: 1.4, volume: 1.0 },
+                'fearful': { rate: 1.1, pitch: 1.2, volume: 0.8 }, 
+                'neutral': { rate: 1.0, pitch: 1.0, volume: 1.0 }
+            };
+            
+            const settings = emotionSettings[emotion] || emotionSettings.neutral;
+            utterance.rate = settings.rate;
+            utterance.pitch = settings.pitch;
+            utterance.volume = settings.volume;
+            
+            window.speechSynthesis.speak(utterance);
+        }
+        
+        // ========== PROGRESS TRACKING ==========
+        function updateProgress(score) {
+            // In a real application, this would save to localStorage or a database
+            console.log(`Progress updated: Score ${score}/10 for ${currentExerciseType}`);
+            
+            // Update the progress bar visually (simulated)
+            const currentProgress = parseInt(document.getElementById('overall-progress').style.width);
+            const newProgress = Math.min(100, currentProgress + (score / 2));
+            document.getElementById('overall-progress').style.width = `${newProgress}%`;
+        }
+        
+        function viewProgressDetails() {
+            alert("Progress details would show here with charts and statistics in a full implementation.");
+        }
+        
+        function resetProgress() {
+            if (confirm("Are you sure you want to reset all your progress?")) {
+                document.getElementById('overall-progress').style.width = '0%';
+                alert("Progress has been reset.");
+            }
+        }
+        
+        // ========== UTILITY FUNCTIONS ==========
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+    </script>
+</body>
+</html>

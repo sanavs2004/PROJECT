@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Object Detection - Empathetic Voice Bridge</title>
+  <meta name="description" content="Detect school objects and generate helpful phrases">
+  <meta name="keywords" content="object detection, school objects, speech">
+
+  <!-- Favicons -->
+  <link href="/static/assets/img/favicon.png" rel="icon">
+  <link href="/static/assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="/static/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/static/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="/static/assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="/static/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="/static/assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="/static/assets/css/main.css" rel="stylesheet">
+
+  <!-- Custom CSS for Object Detection page -->
+  <style>
+    .object-detection-section {
+      padding: 120px 0 60px;
+      min-height: 100vh;
+      background: #f8f9fa;
+    }
+    
+    .object-detection-container {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+      margin-bottom: 30px;
+    }
+    
+    .object-heading {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #3498db;
+    }
+    
+    .camera-section {
+      margin-bottom: 25px;
+      text-align: center;
+    }
+    
+    .camera-feed {
+      width: 100%;
+      max-width: 640px;
+      border: 2px solid #e9ecef;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+    
+    .primary-btn {
+      background: #3498db;
+      color: white;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      margin: 5px;
+    }
+    
+    .primary-btn:hover {
+      background: #2980b9;
+      transform: translateY(-2px);
+    }
+    
+    .secondary-btn {
+      background: #6c757d;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      margin: 5px;
+    }
+    
+    .secondary-btn:hover {
+      background: #5a6268;
+    }
+    
+    .danger-btn {
+      background: #dc3545;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      margin: 5px;
+    }
+    
+    .danger-btn:hover {
+      background: #c82333;
+    }
+    
+    .detection-results {
+      margin: 25px 0;
+      padding: 20px;
+      background: #f8f9fa;
+      border-radius: 10px;
+    }
+    
+    .detection-results h3 {
+      color: #2c3e50;
+      margin-bottom: 15px;
+    }
+    
+    .object-list {
+      min-height: 100px;
+      padding: 15px;
+      background: white;
+      border-radius: 8px;
+      border: 1px solid #e9ecef;
+    }
+    
+    .object-item {
+      background: #e8f5e8;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 5px;
+      border-left: 4px solid #28a745;
+    }
+    
+    .sentence-section {
+      margin: 25px 0;
+    }
+    
+    .sentence-section h3 {
+      color: #2c3e50;
+      margin-bottom: 15px;
+    }
+    
+    .sentence-buttons {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    
+    .sentence-btn {
+      background: #28a745;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      text-align: left;
+      white-space: normal;
+      word-break: break-word;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .sentence-btn:hover {
+      background: #218838;
+    }
+    
+    .speak-icon {
+      margin-left: 10px;
+      font-size: 16px;
+    }
+    
+    .status-indicator {
+      text-align: center;
+      margin: 15px 0;
+      color: #6c757d;
+      font-style: italic;
+    }
+    
+    .speaking-indicator {
+      display: none;
+      text-align: center;
+      margin: 15px 0;
+      color: #3498db;
+      font-weight: bold;
+    }
+    
+    .loading-indicator {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 20px 0;
+    }
+    
+    .spinner {
+      border: 4px solid #f3f3f3;
+      border-top: 4px solid #3498db;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+      margin-bottom: 10px;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    .model-selector {
+      margin: 15px 0;
+      text-align: center;
+    }
+    html, body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        font-family: 'Poppins', sans-serif;
+        color: #333;
+    }
+    
+    body {
+        background: url('https://images.unsplash.com/photo-1542435503-956c469947f6?q=80&w=1770&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D') no-repeat center center fixed;
+        background-size: cover;
+    }
+
+    .error-message {
+      color: #dc3545;
+      text-align: center;
+      margin: 15px 0;
+      padding: 10px;
+      background-color: #f8d7da;
+      border-radius: 5px;
+      border: 1px solid #f5c6cb;
+    }
+  </style>
+</head>
+
+<body class="index-page">
+
+  <header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="container-fluid position-relative d-flex align-items-center justify-content-between">
+
+      <a href="index.html" class="logo d-flex align-items-center me-auto me-xl-0">
+        <h1 class="sitename">Empathetic Voice Bridge</h1><span>.</span>
+      </a>
+
+      <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+
+    </div>
+  </header>
+
+  <main class="main">
+
+   <!-- Object Detection Section -->
+    <section id="object-detection" class="object-detection-section">
+      <div class="container" data-aos="fade-up">
+        <div class="object-detection-container">
+          <h2 class="object-heading"> Object Detection</h2>
+          <p class="text-center mb-4">Point  objects at your camera to detect them and generate helpful phrases</p>
+          
+          <!-- Model Loading Indicator -->
+          <div id="model-loading" class="loading-indicator">
+            <div class="spinner"></div>
+            <p>Loading object detection model... This may take a few minutes.</p>
+            <p class="text-muted">If it takes too long, try selecting a different model below.</p>
+          </div>
+          
+          <!-- Model Selection -->
+          <div id="model-selector" class="model-selector" style="display: none;">
+            <h4>Select Detection Model</h4>
+            <button id="coco-ssd-btn" class="secondary-btn">Use COCO-SSD (Faster)</button>
+            <button id="efficientdet-btn" class="secondary-btn">Use EfficientDet (More Accurate)</button>
+          </div>
+          
+          <!-- Error Message -->
+          <div id="error-message" class="error-message" style="display: none;"></div>
+          
+          <!-- Speaking Indicator -->
+          <div id="speaking-indicator" class="speaking-indicator">
+            <i class="bi bi-soundwave"></i> Speaking...
+          </div>
+          
+          <!-- Camera Section -->
+          <div class="camera-section">
+            <div id="camera-container">
+              <canvas id="object-canvas" class="camera-feed" width="640" height="480"></canvas>
+              <div id="camera-status" class="status-indicator">Camera not started</div>
+            </div>
+            
+            <button id="start-camera-btn" class="primary-btn" disabled>🎯 Start Camera</button>
+            <button id="stop-camera-btn" class="secondary-btn" disabled>🛑 Stop Camera</button>
+          </div>
+          
+          <!-- Detection Results -->
+          <div class="detection-results">
+            <h3>Detected Objects</h3>
+            <div id="object-list" class="object-list">
+              <p class="text-center text-muted">No objects detected yet. Start the camera and point objects at it.</p>
+            </div>
+          </div>
+          
+          <!-- Sentence Suggestions -->
+          <div id="sentence-section" class="sentence-section" style="display: none;">
+            <h3>Suggested Phrases</h3>
+            <div id="sentence-buttons" class="sentence-buttons"></div>
+          </div>
+          
+          <!-- Back Home Button -->
+          <button id="back-home-btn" class="secondary-btn" onclick="window.location.href='/nonverbal'">
+            ← Back to Home
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="footer" class="footer position-relative light-background">
+    <div class="container copyright text-center mt-4">
+      <p>© <span>Copyright</span> <strong class="sitename">Empathetic Voice Bridge</strong> <span>All Rights Reserved</span></p>
+      <div class="credits">
+        Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="/static/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="/static/assets/vendor/php-email-form/validate.js"></script>
+  <script src="/static/assets/vendor/aos/aos.js"></script>
+  <script src="/static/assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="/static/assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="/static/assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="/static/assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="/static/assets/vendor/swiper/swiper-bundle.min.js"></script>
+
+  <!-- Main JS File -->
+  <script src="/static/assets/js/main.js"></script>
+
+  <!-- TensorFlow and other external scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd"></script>
+  
+  
+  <!-- Object Detection JavaScript -->
+  <script>
+    // ========== STATE VARIABLES ==========
+    let objectDetector = null;
+    let isObjectDetectionRunning = false;
+    let objectDetectionInterval = null;
+    let cameraStream = null;
+    let isSpeaking = false;
+    let currentModel = null;
+    let modelLoadingTimeout = null;
+
+    // School-related object to sentence database
+    const OBJECT_SENTENCES = {
+    
+      'book': [
+        'Could you hand me that book?',
+        'Can you help me find this book?',
+        'Would you read this to me?',
+        'What page are we on?'
+      ],
+      'cell phone': [
+  'Could you pass me my cell phone?',
+  'I need to make a call on my cell phone.',
+  'Would you charge my cell phone?',
+  'My cell phone is not working properly.'
+],
+
+      'pencil': [
+        'Could you pass me a pencil?',
+        'My pencil needs sharpening.',
+        'I need something to write with.',
+        'Would you lend me a pencil?'
+      ],
+      'pen': [
+        'Could you pass me a pen?',
+        'I need a pen to write with.',
+        'My pen ran out of ink.',
+        'Would you lend me a pen?'
+      ],
+      'backpack': [
+        'Could you help me with my backpack?',
+        'I need to get something from my backpack.',
+        'Would you watch my backpack for a moment?',
+        'My backpack is too heavy.'
+      ],
+      'notebook': [
+        'Could you pass me my notebook?',
+        'I need to write something down.',
+        'Would you help me organize my notes?',
+        'I left my notebook in my locker.'
+      ],
+      'ruler': [
+        'Could you pass me the ruler?',
+        'I need to measure something.',
+        'Would you help me draw a straight line?',
+        'I can\'t find my ruler.'
+      ],
+      'eraser': [
+        'Could you pass me the eraser?',
+        'I made a mistake and need to erase it.',
+        'Would you lend me your eraser?',
+        'My eraser is worn out.'
+      ],
+      'calculator': [
+        'Could you help me with this calculator?',
+        'I don\'t know how to use this function.',
+        'Would you check my calculation?',
+        'My calculator battery is dead.'
+      ],
+      'computer': [
+        'Could you help me with the computer?',
+        'I\'m having trouble with this program.',
+        'Would you show me how to do this?',
+        'The computer is not responding.'
+      ],
+      'glue': [
+        'Could you pass me the glue?',
+        'I need to stick these papers together.',
+        'Would you help me with this craft project?',
+        'The glue bottle is empty.'
+      ],
+      'scissors': [
+        'Could you pass me the scissors?',
+        'I need to cut this paper.',
+        'Would you help me cut this out?',
+        'These scissors are not sharp.'
+      ],
+      'water bottle': [
+        'Could you pass me my water bottle?',
+        'I need a drink of water.',
+        'Would you fill my water bottle?',
+        'My water bottle is empty.'
+      ],
+      'lunchbox': [
+        'Could you pass me my lunchbox?',
+        'It\'s time for lunch.',
+        'Would you watch my lunchbox for a moment?',
+        'I forgot my lunchbox at home.'
+      ],'clock': [
+  'Could you tell me what time it is on the clock?',
+  'The clock on the wall is not working.',
+  'Would you set the alarm on the clock?',
+  'I need to hang the new clock in my room.'
+],
+
+'vase': [
+  'Could you pass me the vase?',
+  'The vase is filled with fresh flowers.',
+  'Would you help me move the vase to the table?',
+  'Be careful, the vase is fragile.'
+],
+
+'scissors': [
+  'Could you pass me the scissors?',
+  'I need to cut this paper.',
+  'Would you help me cut this out?',
+  'These scissors are not sharp.'
+],
+
+'remote': [
+  'Could you pass me the remote?',
+  'I can’t find the TV remote.',
+  'Would you change the channel with the remote?',
+  'The remote control is not working.'
+],
+
+'bed': [
+  'Could you help me make the bed?',
+  'I want to lie down on the bed.',
+  'Would you change the bedsheet?',
+  'The bed is very comfortable.'
+],
+
+'dining table': [
+  'Could you set the dining table?',
+  'Dinner is ready on the dining table.',
+  'Would you help me clean the dining table?',
+  'The dining table is too small for everyone.'
+],
+
+'toilet': [
+  'Could you tell me where the toilet is?',
+  'The toilet needs cleaning.',
+  'Would you wait while I use the toilet?',
+  'The toilet paper is finished.'
+],
+
+'banana': [
+  'Could you pass me a banana?',
+  'I had a banana for breakfast.',
+  'Would you peel this banana for me?',
+  'The banana is ripe and sweet.'
+],
+
+'apple': [
+  'Could you pass me an apple?',
+  'I eat an apple every day.',
+  'Would you slice this apple for me?',
+  'The apple is fresh and juicy.'
+],
+'person': [
+    'Could you help me with this person?',
+    'A person is waiting outside.',
+    'Would you talk to that person?',
+    'The person is very kind.'
+  ],
+
+  'bicycle': [
+    'Could you lend me your bicycle?',
+    'I need to ride my bicycle to school.',
+    'Would you fix my bicycle tire?',
+    'The bicycle is parked outside.'
+  ],
+
+  'car': [
+    'Could you pass me the car keys?',
+    'My car is parked near the gate.',
+    'Would you drive the car for me?',
+    'The car needs fuel.'
+  ],
+
+  'motorcycle': [
+    'Could you help me with this motorcycle?',
+    'I need to ride the motorcycle to town.',
+    'Would you clean the motorcycle?',
+    'The motorcycle is very fast.'
+  ],
+
+  'airplane': [
+    'Could you tell me when the airplane arrives?',
+    'The airplane is flying high.',
+    'Would you help me book an airplane ticket?',
+    'I can see an airplane in the sky.'
+  ],
+
+  'bus': [
+    'Could you wait for me at the bus stop?',
+    'The bus is very crowded.',
+    'Would you tell me when the bus comes?',
+    'I missed the bus this morning.'
+  ],
+
+  'train': [
+    'Could you help me find the train station?',
+    'The train is very long.',
+    'Would you wait with me for the train?',
+    'The train leaves at 6 PM.'
+  ],
+
+  'truck': [
+    'Could you move that truck?',
+    'The truck is carrying heavy goods.',
+    'Would you help unload the truck?',
+    'The truck is parked outside.'
+  ],
+
+  'boat': [
+    'Could you help me with the boat?',
+    'The boat is sailing on the river.',
+    'Would you row the boat?',
+    'The boat is tied near the shore.'
+  ],
+
+  'traffic light': [
+    'Could you wait for the traffic light?',
+    'The traffic light is red.',
+    'Would you stop at the traffic light?',
+    'The traffic light is not working.'
+  ],
+      // Default fallback for any other objects
+      'default': [
+        'Could you help me with this?',
+        'What is this used for?',
+        'Can you show me how this works?',
+        'I need assistance with this.'
+      ]
+    };
+
+    // ========== INITIALIZATION ==========
+    document.addEventListener('DOMContentLoaded', function() {
+      console.log("Initializing Object Detection Page...");
+      setupEventListeners();
+      
+      // Set a timeout to show model selection if loading takes too long
+      modelLoadingTimeout = setTimeout(() => {
+        document.getElementById('model-selector').style.display = 'block';
+        document.getElementById('model-loading').innerHTML = 
+          '<p class="error-message">Model is taking longer than expected to load. Please select a different model.</p>';
+      }, 30000); // Show after 30 seconds
+      
+      // Try to load EfficientDet first
+      loadEfficientDetModel();
+    });
+
+    // ========== SETUP EVENT LISTENERS ==========
+    function setupEventListeners() {
+      document.getElementById('start-camera-btn').addEventListener('click', startObjectDetection);
+      document.getElementById('stop-camera-btn').addEventListener('click', stopObjectDetection);
+      document.getElementById('coco-ssd-btn').addEventListener('click', loadCocoSsdModel);
+      document.getElementById('efficientdet-btn').addEventListener('click', loadEfficientDetModel);
+    }
+
+    // ========== MODEL LOADING FUNCTIONS ==========
+    async function loadEfficientDetModel() {
+      clearTimeout(modelLoadingTimeout);
+      document.getElementById('model-loading').style.display = 'flex';
+      document.getElementById('model-selector').style.display = 'none';
+      document.getElementById('error-message').style.display = 'none';
+      document.getElementById('start-camera-btn').disabled = true;
+      
+      try {
+        console.log("Loading EfficientDet model...");
+        // Load EfficientDet model (lite version for better performance)
+        objectDetector = await tf.automl.loadObjectDetection('https://tfhub.dev/tensorflow/tfjs-model/efficientdet/lite0/detection/1');
+        currentModel = 'efficientdet';
+        console.log("✅ EfficientDet model loaded!");
+        
+        // Enable start camera button
+        document.getElementById('start-camera-btn').disabled = false;
+        document.getElementById('model-loading').style.display = 'none';
+        
+      } catch (error) {
+        console.error("❌ Error loading EfficientDet model:", error);
+        document.getElementById('error-message').textContent = 
+          "Error loading EfficientDet model: " + error.message;
+        document.getElementById('error-message').style.display = 'block';
+        document.getElementById('model-selector').style.display = 'block';
+        document.getElementById('model-loading').style.display = 'none';
+        
+        // Try to load COCO-SSD as fallback
+        loadCocoSsdModel();
+      }
+    }
+
+    async function loadCocoSsdModel() {
+      clearTimeout(modelLoadingTimeout);
+      document.getElementById('model-loading').style.display = 'flex';
+      document.getElementById('model-selector').style.display = 'none';
+      document.getElementById('error-message').style.display = 'none';
+      document.getElementById('start-camera-btn').disabled = true;
+      
+      try {
+        console.log("Loading COCO-SSD model...");
+        // Load COCO-SSD model
+        objectDetector = await cocoSsd.load();
+        currentModel = 'coco-ssd';
+        console.log("✅ COCO-SSD model loaded!");
+        
+        // Enable start camera button
+        document.getElementById('start-camera-btn').disabled = false;
+        document.getElementById('model-loading').style.display = 'none';
+        
+      } catch (error) {
+        console.error("❌ Error loading COCO-SSD model:", error);
+        document.getElementById('error-message').textContent = 
+          "Error loading COCO-SSD model: " + error.message;
+        document.getElementById('error-message').style.display = 'block';
+        document.getElementById('model-selector').style.display = 'block';
+        document.getElementById('model-loading').style.display = 'none';
+      }
+    }
+
+    // ========== OBJECT DETECTION FUNCTIONS ==========
+    async function startObjectDetection() {
+      console.log("🎥 Starting object detection...");
+      
+      if (!objectDetector) {
+        alert("Object detection model is still loading. Please wait...");
+        return;
+      }
+
+      try {
+        // Request camera access
+        cameraStream = await navigator.mediaDevices.getUserMedia({ 
+          video: { width: 640, height: 480, facingMode: 'environment' } 
+        });
+        
+        const video = document.createElement('video');
+        video.srcObject = cameraStream;
+        video.autoplay = true;
+        video.playsInline = true;
+        video.style.display = 'none';
+        document.body.appendChild(video);
+        
+        video.onloadedmetadata = () => {
+          isObjectDetectionRunning = true;
+          document.getElementById('camera-status').textContent = "Camera active - detecting objects";
+          document.getElementById('start-camera-btn').disabled = true;
+          document.getElementById('stop-camera-btn').disabled = false;
+          
+          // Start detection loop
+          objectDetectionInterval = setInterval(async () => {
+            if (isObjectDetectionRunning) await detectAndDrawObjects(video);
+          }, currentModel === 'coco-ssd' ? 1000 : 1500);
+        };
+        
+      } catch (error) {
+        console.error("Camera access error:", error);
+        document.getElementById('camera-status').textContent = "Could not access camera. Please check permissions.";
+        alert("Could not access camera for object detection: " + error.message);
+      }
+    }
+
+    function stopObjectDetection() {
+      isObjectDetectionRunning = false;
+      
+      // Clear the canvas
+      const objectCanvas = document.getElementById('object-canvas');
+      const objectCtx = objectCanvas.getContext('2d');
+      objectCtx.clearRect(0, 0, objectCanvas.width, objectCanvas.height);
+      
+      // Reset UI
+      document.getElementById('object-list').innerHTML = '<p class="text-center text-muted">No objects detected yet. Start the camera and point objects at it.</p>';
+      document.getElementById('sentence-section').style.display = 'none';
+      document.getElementById('camera-status').textContent = "Camera stopped";
+      document.getElementById('start-camera-btn').disabled = false;
+      document.getElementById('stop-camera-btn').disabled = true;
+      
+      // Stop detection interval and camera stream
+      if (objectDetectionInterval) clearInterval(objectDetectionInterval);
+      if (cameraStream) {
+        cameraStream.getTracks().forEach(track => track.stop());
+        cameraStream = null;
+      }
+      
+      // Remove any video elements
+      document.querySelectorAll('video').forEach(video => {
+        if (video.srcObject) video.srcObject = null;
+        video.remove();
+      });
+    }
+
+    async function detectAndDrawObjects(video) {
+      if (video.readyState < 2) return;
+      
+      try {
+        const objectCanvas = document.getElementById('object-canvas');
+        const objectCtx = objectCanvas.getContext('2d');
+        const objectList = document.getElementById('object-list');
+        
+        // Clear canvas
+        objectCtx.clearRect(0, 0, objectCanvas.width, objectCanvas.height);
+        
+        // Draw video frame to canvas
+        objectCtx.drawImage(video, 0, 0, objectCanvas.width, objectCanvas.height);
+        
+        // Detect objects based on the current model
+        let predictions;
+        if (currentModel === 'coco-ssd') {
+          predictions = await objectDetector.detect(video);
+        } else {
+          predictions = await objectDetector.detect(video);
+        }
+        
+        objectList.innerHTML = '';
+        
+        if (predictions && predictions.length > 0) {
+          let detectedObjects = [];
+          
+          // Draw bounding boxes and labels
+          predictions.forEach(prediction => {
+            // Different models have slightly different prediction formats
+            const score = currentModel === 'coco-ssd' ? prediction.score : prediction.score;
+            const label = currentModel === 'coco-ssd' ? prediction.class : prediction.label;
+            const bbox = currentModel === 'coco-ssd' ? prediction.bbox : prediction.box;
+            
+            if (score > 0.5) {
+              const [x, y, width, height] = bbox;
+              const labelText = `${label} (${Math.round(score * 100)}%)`;
+              
+              // Draw bounding box
+              objectCtx.strokeStyle = '#00ff00';
+              objectCtx.lineWidth = 3;
+              objectCtx.strokeRect(x, y, width, height);
+              
+              // Draw label background
+              objectCtx.fillStyle = '#00ff00';
+              const textWidth = objectCtx.measureText(labelText).width;
+              objectCtx.fillRect(x, y - 20, textWidth + 10, 20);
+              
+              // Draw label text
+              objectCtx.fillStyle = '#000';
+              objectCtx.font = '14px Arial';
+              objectCtx.fillText(labelText, x + 5, y - 5);
+              
+              detectedObjects.push(label.toLowerCase());
+              
+              // Add to object list
+              const objectItem = document.createElement('div');
+              objectItem.className = 'object-item';
+              objectItem.textContent = `✅ ${label} (${Math.round(score * 100)}% confidence)`;
+              objectList.appendChild(objectItem);
+            }
+          });
+          
+          if (detectedObjects.length > 0) {
+            showPredictedSentences(detectedObjects[0]);
+          }
+        } else {
+          objectList.innerHTML = '<div class="text-center text-muted">🔍 No objects detected. Try moving closer or pointing different objects.</div>';
+          document.getElementById('sentence-section').style.display = 'none';
+        }
+      } catch (error) {
+        console.error("Detection error:", error);
+        document.getElementById('object-list').innerHTML = '<div class="text-center text-danger">❌ Detection error. Please try again.</div>';
+      }
+    }
+
+    function showPredictedSentences(objectName) {
+      const sentenceSection = document.getElementById('sentence-section');
+      const sentenceButtons = document.getElementById('sentence-buttons');
+      
+      // Get sentences for the detected object or use default ones
+      const sentences = OBJECT_SENTENCES[objectName] || OBJECT_SENTENCES['default'];
+      
+      sentenceButtons.innerHTML = '';
+      sentences.forEach((sentence) => {
+        const button = document.createElement('button');
+        button.className = 'sentence-btn';
+        button.innerHTML = `${sentence} <span class="speak-icon">🗣️</span>`;
+        button.onclick = () => {
+          // Speak the sentence
+          speakSentence(sentence);
+        };
+        sentenceButtons.appendChild(button);
+      });
+      
+      sentenceSection.style.display = 'block';
+    }
+
+    // ========== TEXT-TO-SPEECH FUNCTIONALITY ==========
+    function speakSentence(sentence) {
+      if (isSpeaking) return;
+      
+      if (!('speechSynthesis' in window)) {
+        alert("Text-to-speech is not supported in this browser.");
+        return;
+      }
+      
+      // Stop any ongoing speech
+      window.speechSynthesis.cancel();
+      
+      const utterance = new SpeechSynthesisUtterance(sentence);
+      isSpeaking = true;
+      
+      // Show speaking indicator
+      const indicator = document.getElementById('speaking-indicator');
+      indicator.style.display = 'block';
+      
+      utterance.onend = function() {
+        isSpeaking = false;
+        indicator.style.display = 'none';
+      };
+      
+      utterance.onerror = function() {
+        isSpeaking = false;
+        indicator.style.display = 'none';
+        alert("Error speaking the phrase. Please try again.");
+      };
+      
+      // Try to use a pleasant voice if available
+      const voices = window.speechSynthesis.getVoices();
+      const preferredVoices = voices.filter(voice => 
+        voice.lang.includes('en') && 
+        (voice.name.includes('Google') || voice.name.includes('Samantha') || voice.name.includes('Alex'))
+      );
+      
+      if (preferredVoices.length > 0) {
+        utterance.voice = preferredVoices[0];
+      }
+      
+      // Set appropriate rate and pitch for clear speech
+      utterance.rate = 0.9;
+      utterance.pitch = 1.0;
+      utterance.volume = 1.0;
+      
+      window.speechSynthesis.speak(utterance);
+    }
+
+    // Initialize speech synthesis voices when they become available
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = function() {
+        console.log("Voices loaded:", window.speechSynthesis.getVoices().length);
+      };
+    }
+
+    // Cleanup
+    window.addEventListener('beforeunload', function() {
+      stopObjectDetection();
+      if (isSpeaking) {
+        window.speechSynthesis.cancel();
+      }
+    });
+  </script>
+</body>
+
+</html>

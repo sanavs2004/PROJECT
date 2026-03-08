@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Features - Empathetic Voice Bridge</title>
+  <meta name="description" content="Visual Assistance and Settings features for Empathetic Voice Bridge">
+  <meta name="keywords" content="visual assistance, settings, accessibility, voice bridge">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <style>
+    /* General Styles */
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      color: #333;
+      padding-top: 70px;
+      min-height: 100vh;
+    }
+    
+    .container {
+      max-width: 1200px;
+    }
+    
+    /* Header Styles */
+    .navbar {
+      background: linear-gradient(90deg, #3498db 0%, #2c80b9 100%);
+      box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .navbar-brand {
+      font-weight: 700;
+      color: white !important;
+      font-size: 1.5rem;
+    }
+    
+    /* Section Styles */
+    .section {
+      padding: 40px 0;
+    }
+    
+    .feature-container {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      margin-bottom: 30px;
+    }
+    
+    .section-heading {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #3498db;
+      font-weight: 700;
+      position: relative;
+      padding-bottom: 15px;
+    }
+    
+    .section-heading:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(90deg, #3498db 0%, #2c80b9 100%);
+      border-radius: 2px;
+    }
+    
+    /* Feature Cards */
+    .feature-card {
+      background: #f8f9fa;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+      height: 100%;
+    }
+    
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .feature-icon {
+      font-size: 2.5rem;
+      color: #3498db;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+    
+    .feature-title {
+      color: #3498db;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+    
+    /* Settings Panel */
+    .settings-panel {
+      margin-top: 20px;
+      padding: 20px;
+      background: #f8f9fa;
+      border-radius: 10px;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05);
+    }
+    
+    .settings-panel h4 {
+      color: #3498db;
+      font-weight: 600;
+      margin-bottom: 20px;
+      border-bottom: 2px solid #dee2e6;
+      padding-bottom: 8px;
+    }
+    
+    .setting-item {
+      margin-bottom: 15px;
+    }
+    
+    .setting-label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+      color: #495057;
+    }
+    
+    .setting-control {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ced4da;
+      border-radius: 6px;
+      background: white;
+      transition: all 0.3s ease;
+    }
+    
+    .setting-control:focus {
+      outline: none;
+      border-color: #3498db;
+      box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+    }
+    
+    /* Demo Area */
+    .demo-area {
+      background: #f8f9fa;
+      border-radius: 10px;
+      padding: 20px;
+      margin-top: 20px;
+    }
+    
+    /* Footer */
+    footer {
+      background: linear-gradient(90deg, #343a40 0%, #2a2e32 100%);
+      color: white;
+      padding: 30px 0;
+      margin-top: 40px;
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .feature-container {
+        padding: 20px;
+      }
+      
+      .section-heading {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">
+        <i class="bi bi-ear me-2"></i>Empathetic Voice Bridge
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="#">
+              <i class="bi bi-soundwave me-1"></i>Hearing Assistance
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="#">
+              <i class="bi bi-eye me-1"></i>Visual Assistance
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">
+              <i class="bi bi-gear me-1"></i>Settings
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="container">
+    <!-- Visual Assistance Section -->
+    <section class="section">
+      <div class="feature-container">
+        <h2 class="section-heading">Visual Assistance Features</h2>
+        
+        <div class="row">
+          <div class="col-md-6">
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="bi bi-textarea-t"></i>
+              </div>
+              <h3 class="feature-title">Text Magnification</h3>
+              <p>Enlarges text on screen for users with visual impairments. Adjust the text size according to your needs with the slider below.</p>
+              
+              <div class="demo-area">
+                <label class="setting-label">Text Size</label>
+                <input type="range" class="setting-control" id="text-size" min="1" max="5" value="2">
+                <div class="mt-3">
+                  <p id="magnification-demo" style="font-size: 1.2rem;">This text will change size based on the slider value.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-md-6">
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="bi bi-contrast"></i>
+              </div>
+              <h3 class="feature-title">High Contrast Mode</h3>
+              <p>Increases color contrast between text and background for better readability. Toggle the switch to experience the difference.</p>
+              
+              <div class="demo-area">
+                <div class="form-check form-switch">
+                  <input class="form-check-input" type="checkbox" id="contrast-mode">
+                  <label class="form-check-label" for="contrast-mode">Enable High Contrast Mode</label>
+                </div>
+                <div class="mt-3 p-3" id="contrast-demo">
+                  <p>This is a sample text that will change contrast when the mode is enabled.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-md-6">
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="bi bi-palette"></i>
+              </div>
+              <h3 class="feature-title">Color Adjustment</h3>
+              <p>Adjust color settings to accommodate various types of color blindness and visual preferences.</p>
+              
+              <div class="demo-area">
+                <label class="setting-label">Color Filter</label>
+                <select class="setting-control" id="color-filter">
+                  <option value="none">No Filter</option>
+                  <option value="protanopia">Protanopia (Red-Blind)</option>
+                  <option value="deuteranopia">Deuteranopia (Green-Blind)</option>
+                  <option value="tritanopia">Tritanopia (Blue-Blind)</option>
+                </select>
+                <div class="mt-3 p-3 bg-light" id="color-demo">
+                  <p>This text will simulate how it appears with different color vision deficiencies.</p>
+                  <div class="color-swatch" style="display: flex; gap: 10px; margin-top: 10px;">
+                    <div style="width: 30px; height: 30px; background-color: #ff0000; border-radius: 4px;"></div>
+                    <div style="width: 30px; height: 30px; background-color: #00ff00; border-radius: 4px;"></div>
+                    <div style="width: 30px; height: 30px; background-color: #0000ff; border-radius: 4px;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-md-6">
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="bi bi-cursor-text"></i>
+              </div>
+              <h3 class="feature-title">Text-to-Speech</h3>
+              <p>Converts written text into spoken words, allowing users to listen to content instead of reading it.</p>
+              
+              <div class="demo-area">
+                <div class="mb-3">
+                  <label class="setting-label">Text to Read</label>
+                  <textarea class="setting-control" rows="3" id="tts-text">This is a sample text that can be read aloud by the text-to-speech feature.</textarea>
+                </div>
+                <button class="btn btn-primary w-100" id="read-aloud-btn">
+                  <i class="bi bi-play-circle me-2"></i>Read Aloud
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Settings Section -->
+    <section class="section">
+      <div class="feature-container">
+        <h2 class="section-heading">Application Settings</h2>
+        
+        <div class="row">
+          <div class="col-md-6">
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="bi bi-translate"></i>
+              </div>
+              <h3 class="feature-title">Language Preferences</h3>
+              <p>Customize the language settings for both speech recognition and text-to-speech functionality.</p>
+              
+              <div class="settings-panel">
+                <div class="setting-item">
+                  <label class="setting-label" for="language-select">Speech Recognition Language</label>
+                  <select class="setting-control" id="language-select">
+                    <option value="en-US">English (US)</option>
+                    <option value="en-GB">English (UK)</option>
+                    <option value="es-ES">Spanish</option>
+                    <option value="fr-FR">French</option>
+                    <option value="de-DE">German</option>
+                  </select>
+                </div>
+                
+                <div class="setting-item">
+                  <label class="setting-label" for="voice-select">Text-to-Speech Voice</label>
+                  <select class="setting-control" id="voice-select">
+                    <option value="default">Default Voice</option>
+                    <option value="male">Male Voice</option>
+                    <option value="female">Female Voice</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-md-6">
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="bi bi-volume-up"></i>
+              </div>
+              <h3 class="feature-title">Audio Settings</h3>
+              <p>Adjust volume, pitch, and speech rate to customize the audio experience according to your preferences.</p>
+              
+              <div class="settings-panel">
+                <div class="setting-item">
+                  <label class="setting-label" for="volume">Volume</label>
+                  <input type="range" class="setting-control" id="volume" min="0" max="100" value="80">
+                  <span id="volume-value">80%</span>
+                </div>
+                
+                <div class="setting-item">
+                  <label class="setting-label" for="speech-rate">Speech Rate</label>
+                  <input type="range" class="setting-control" id="speech-rate" min="0.5" max="2" step="0.1" value="1">
+                  <span id="rate-value">Normal</span>
+                </div>
+                
+                <div class="setting-item">
+                  <label class="setting-label" for="pitch">Pitch</label>
+                  <input type="range" class="setting-control" id="pitch" min="0.5" max="2" step="0.1" value="1">
+                  <span id="pitch-value">Normal</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-md-6">
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="bi bi-keyboard"></i>
+              </div>
+              <h3 class="feature-title">Input Preferences</h3>
+              <p>Customize how you interact with the application through various input methods and shortcuts.</p>
+              
+              <div class="settings-panel">
+                <div class="setting-item">
+                  <label class="setting-label">Preferred Input Method</label>
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="inputMethod" id="voiceInput" checked>
+                    <label class="form-check-label" for="voiceInput">Voice Input</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="inputMethod" id="keyboardInput">
+                    <label class="form-check-label" for="keyboardInput">Keyboard Input</label>
+                  </div>
+                </div>
+                
+                <div class="setting-item">
+                  <label class="setting-label" for="shortcuts">Keyboard Shortcuts</label>
+                  <select class="setting-control" id="shortcuts">
+                    <option value="default">Default Shortcuts</option>
+                    <option value="accessible">Accessibility Shortcuts</option>
+                    <option value="custom">Custom Shortcuts</option>
+                  </select>
+                </div>
+                
+                <div class="setting-item">
+                  <label class="setting-label">
+                    <input type="checkbox" id="sound-feedback" checked> 
+                    Enable Sound Feedback
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-md-6">
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="bi bi-cloud-arrow-up"></i>
+              </div>
+              <h3 class="feature-title">Data & Privacy</h3>
+              <p>Manage your data storage preferences and privacy settings to control how your information is handled.</p>
+              
+              <div class="settings-panel">
+                <div class="setting-item">
+                  <label class="setting-label">Data Storage</label>
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="storageMethod" id="localStorage" checked>
+                    <label class="form-check-label" for="localStorage">Store Data Locally</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="storageMethod" id="cloudStorage">
+                    <label class="form-check-label" for="cloudStorage">Store Data in Cloud</label>
+                  </div>
+                </div>
+                
+                <div class="setting-item">
+                  <label class="setting-label">
+                    <input type="checkbox" id="save-history" checked> 
+                    Save Transcription History
+                  </label>
+                </div>
+                
+                <div class="setting-item">
+                  <label class="setting-label">
+                    <input type="checkbox" id="auto-delete"> 
+                    Auto-delete After 24 Hours
+                  </label>
+                </div>
+                
+                <div class="mt-3">
+                  <button class="btn btn-outline-primary w-100">
+                    <i class="bi bi-download me-2"></i>Export My Data
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container text-center">
+      <p>© <span>Copyright</span> <strong>Empathetic Voice Bridge</strong> <span>All Rights Reserved</span></p>
+      <div class="credits">
+        Designed with <i class="bi bi-heart-fill text-danger"></i> for accessibility
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap & jQuery -->
+  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Feature Demonstration JavaScript -->
+  <script>
+    // Text Magnification
+    document.getElementById('text-size').addEventListener('input', function() {
+      const size = this.value;
+      const sizes = ['0.8rem', '1.2rem', '1.6rem', '2rem', '2.4rem'];
+      document.getElementById('magnification-demo').style.fontSize = sizes[size - 1];
+    });
+
+    // High Contrast Mode
+    document.getElementById('contrast-mode').addEventListener('change', function() {
+      const demo = document.getElementById('contrast-demo');
+      if (this.checked) {
+        demo.style.backgroundColor = '#000';
+        demo.style.color = '#fff';
+        demo.style.border = '2px solid #fff';
+      } else {
+        demo.style.backgroundColor = '';
+        demo.style.color = '';
+        demo.style.border = '';
+      }
+    });
+
+    // Color Adjustment
+    document.getElementById('color-filter').addEventListener('change', function() {
+      const demo = document.getElementById('color-demo');
+      demo.style.filter = 'none';
+      
+      switch(this.value) {
+        case 'protanopia':
+          demo.style.filter = 'url(#protanopia)';
+          break;
+        case 'deuteranopia':
+          demo.style.filter = 'url(#deuteranopia)';
+          break;
+        case 'tritanopia':
+          demo.style.filter = 'url(#tritanopia)';
+          break;
+      }
+    });
+
+    // Text-to-Speech
+    document.getElementById('read-aloud-btn').addEventListener('click', function() {
+      const text = document.getElementById('tts-text').value;
+      if ('speechSynthesis' in window) {
+        const utterance = new SpeechSynthesisUtterance(text);
+        speechSynthesis.speak(utterance);
+      } else {
+        alert('Your browser does not support text-to-speech functionality.');
+      }
+    });
+
+    // Volume Control
+    document.getElementById('volume').addEventListener('input', function() {
+      document.getElementById('volume-value').textContent = `${this.value}%`;
+    });
+
+    // Speech Rate
+    document.getElementById('speech-rate').addEventListener('input', function() {
+      const rate = parseFloat(this.value);
+      let rateText;
+      
+      if (rate < 1) rateText = 'Slow';
+      else if (rate > 1) rateText = 'Fast';
+      else rateText = 'Normal';
+      
+      document.getElementById('rate-value').textContent = rateText;
+    });
+
+    // Pitch
+    document.getElementById('pitch').addEventListener('input', function() {
+      const pitch = parseFloat(this.value);
+      let pitchText;
+      
+      if (pitch < 1) pitchText = 'Low';
+      else if (pitch > 1) pitchText = 'High';
+      else pitchText = 'Normal';
+      
+      document.getElementById('pitch-value').textContent = pitchText;
+    });
+  </script>
+
+  <!-- SVG Filters for Color Blindness Simulation -->
+  <svg xmlns="http://www.w3.org/2000/svg" version="1.1" height="0" width="0" style="position: absolute;">
+    <defs>
+      <filter id="protanopia">
+        <feColorMatrix type="matrix" values="0.567, 0.433, 0, 0, 0 0.558, 0.442, 0, 0, 0 0, 0.242, 0.758, 0, 0 0, 0, 0, 1, 0"></feColorMatrix>
+      </filter>
+      <filter id="deuteranopia">
+        <feColorMatrix type="matrix" values="0.625, 0.375, 0, 0, 0 0.7, 0.3, 0, 0, 0 0, 0.3, 0.7, 0, 0 0, 0, 0, 1, 0"></feColorMatrix>
+      </filter>
+      <filter id="tritanopia">
+        <feColorMatrix type="matrix" values="0.95, 0.05, 0, 0, 0 0, 0.433, 0.567, 0, 0 0, 0.475, 0.525, 0, 0 0, 0, 0, 1, 0"></feColorMatrix>
+      </filter>
+    </defs>
+  </svg>
+</body>
+</html>
